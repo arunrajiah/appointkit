@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Main plugin class — wires together the loader, i18n, admin, and frontend.
+ * Main plugin class — wires together the loader, admin, and frontend.
  */
 class AppointKit {
 
@@ -29,7 +29,6 @@ class AppointKit {
 	public function __construct() {
 		$this->version = APPOINTKIT_VERSION;
 		$this->load_dependencies();
-		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_frontend_hooks();
 		$this->define_api_hooks();
@@ -40,7 +39,6 @@ class AppointKit {
 
 	private function load_dependencies() {
 		require_once APPOINTKIT_PLUGIN_DIR . 'includes/class-appointkit-loader.php';
-		require_once APPOINTKIT_PLUGIN_DIR . 'includes/class-appointkit-i18n.php';
 
 		// Helpers.
 		require_once APPOINTKIT_PLUGIN_DIR . 'includes/helpers/functions.php';
@@ -104,11 +102,6 @@ class AppointKit {
 		require_once APPOINTKIT_PLUGIN_DIR . 'includes/extensibility/class-hook-registry.php';
 
 		$this->loader = new AppointKit_Loader();
-	}
-
-	private function set_locale() {
-		$plugin_i18n = new AppointKit_i18n();
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 	}
 
 	private function define_admin_hooks() {

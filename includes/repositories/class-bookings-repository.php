@@ -48,6 +48,33 @@ class AppointKit_Bookings_Repository {
 	}
 
 	/**
+	 * Get upcoming (not cancelled) bookings for a staff member, starting from now.
+	 *
+	 * @param int $staff_id Staff ID.
+	 * @param int $limit    Maximum number of rows.
+	 * @return AppointKit_Booking[]
+	 */
+	public function get_by_staff_upcoming( $staff_id, $limit = 500 ) {
+		global $wpdb;
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is built from $wpdb->prefix and a hardcoded literal; all values use placeholders.
+				"SELECT * FROM {$this->table}
+				 WHERE staff_id = %d
+				   AND status NOT IN ('cancelled')
+				   AND end_utc >= %s
+				 ORDER BY start_utc ASC
+				 LIMIT %d",
+				absint( $staff_id ),
+				current_time( 'mysql', true ),
+				absint( $limit )
+			)
+		);
+		return array_map( array( $this, 'row_to_model' ), $rows ?: array() );
+	}
+
+	/**
 	 * Get bookings for a customer email.
 	 *
 	 * @param string $email Customer email address.
