@@ -2,7 +2,7 @@
 /**
  * Customer booking confirmed email.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -39,7 +39,7 @@ class AppointKit_Customer_Booking_Confirmed {
 
 		$subject = sprintf(
 			/* translators: %s: site name */
-			__( 'Booking Confirmed – %s', 'appointflow' ),
+			__( 'Booking Confirmed – %s', 'slotkit' ),
 			get_bloginfo( 'name' )
 		);
 

@@ -2,7 +2,7 @@
 /**
  * iCal feed per staff member.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -82,7 +82,7 @@ class AppointKit_iCal_Feed {
 		$lines = array(
 			'BEGIN:VCALENDAR',
 			'VERSION:2.0',
-			'PRODID:-//AppointFlow//AppointFlow//EN',
+			'PRODID:-//SlotKit//SlotKit//EN',
 			'CALSCALE:GREGORIAN',
 			'METHOD:PUBLISH',
 			'X-WR-CALNAME:' . $this->ical_escape( $staff->name . ' – ' . get_bloginfo( 'name' ) ),
@@ -100,8 +100,8 @@ class AppointKit_iCal_Feed {
 			$lines[] = 'DTSTAMP:' . gmdate( 'Ymd\THis\Z' );
 			$lines[] = 'DTSTART:' . $dtstart;
 			$lines[] = 'DTEND:' . $dtend;
-			$lines[] = 'SUMMARY:' . $this->ical_escape( $service ? $service->name : __( 'Appointment', 'appointflow' ) );
-			$lines[] = 'DESCRIPTION:' . $this->ical_escape( __( 'Customer:', 'appointflow' ) . ' ' . $booking->customer_name );
+			$lines[] = 'SUMMARY:' . $this->ical_escape( $service ? $service->name : __( 'Appointment', 'slotkit' ) );
+			$lines[] = 'DESCRIPTION:' . $this->ical_escape( __( 'Customer:', 'slotkit' ) . ' ' . $booking->customer_name );
 			$lines[] = 'STATUS:CONFIRMED';
 			$lines[] = 'END:VEVENT';
 		}

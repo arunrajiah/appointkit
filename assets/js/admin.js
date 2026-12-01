@@ -1,5 +1,5 @@
 /**
- * AppointFlow admin scripts.
+ * SlotKit admin scripts.
  *
  * Two independent pieces:
  *   1. Confirmation prompts for destructive row actions.
@@ -10,7 +10,7 @@
  * would need its unminified source bundled alongside for WordPress.org review,
  * so the grid below is drawn directly instead.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 ( function ( window, document ) {

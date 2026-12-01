@@ -2,7 +2,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 // Only run during an actual uninstall.

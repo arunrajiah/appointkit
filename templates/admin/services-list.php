@@ -4,7 +4,7 @@
  *
  * Variables available: $services (AppointKit_Service[]).
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -15,34 +15,34 @@ $appointkit_deleted = isset( $_GET['deleted'] );
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
 ?>
 <div class="wrap appointkit-admin">
-	<h1 class="wp-heading-inline"><?php esc_html_e( 'Services', 'appointflow' ); ?></h1>
+	<h1 class="wp-heading-inline"><?php esc_html_e( 'Services', 'slotkit' ); ?></h1>
 	<a href="<?php echo esc_url( admin_url( 'admin.php?page=appointkit-services&action=new' ) ); ?>" class="page-title-action">
-		<?php esc_html_e( 'Add New', 'appointflow' ); ?>
+		<?php esc_html_e( 'Add New', 'slotkit' ); ?>
 	</a>
 	<hr class="wp-header-end">
 
 	<?php if ( $appointkit_saved ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Service saved.', 'appointflow' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Service saved.', 'slotkit' ); ?></p></div>
 	<?php endif; ?>
 	<?php if ( $appointkit_deleted ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Service deleted.', 'appointflow' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Service deleted.', 'slotkit' ); ?></p></div>
 	<?php endif; ?>
 
 	<table class="wp-list-table widefat fixed striped table-view-list">
 		<thead>
 			<tr>
-				<th scope="col" class="column-primary"><?php esc_html_e( 'Name', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Duration', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Price', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Buffers', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Status', 'appointflow' ); ?></th>
+				<th scope="col" class="column-primary"><?php esc_html_e( 'Name', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Duration', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Price', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Buffers', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Status', 'slotkit' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
 		<?php if ( empty( $services ) ) : ?>
 			<tr class="no-items">
 				<td class="colspanchange" colspan="5">
-					<?php esc_html_e( 'No services yet. Add your first service to start taking bookings.', 'appointflow' ); ?>
+					<?php esc_html_e( 'No services yet. Add your first service to start taking bookings.', 'slotkit' ); ?>
 				</td>
 			</tr>
 		<?php else : ?>
@@ -61,11 +61,11 @@ $appointkit_deleted = isset( $_GET['deleted'] );
 						<strong><a href="<?php echo esc_url( $appointkit_edit_url ); ?>"><?php echo esc_html( $appointkit_service->name ); ?></a></strong>
 						<div class="row-actions">
 							<span class="edit">
-								<a href="<?php echo esc_url( $appointkit_edit_url ); ?>"><?php esc_html_e( 'Edit', 'appointflow' ); ?></a> |
+								<a href="<?php echo esc_url( $appointkit_edit_url ); ?>"><?php esc_html_e( 'Edit', 'slotkit' ); ?></a> |
 							</span>
 							<span class="trash">
 								<a href="<?php echo esc_url( $appointkit_delete_url ); ?>" class="appointkit-confirm submitdelete">
-									<?php esc_html_e( 'Delete', 'appointflow' ); ?>
+									<?php esc_html_e( 'Delete', 'slotkit' ); ?>
 								</a>
 							</span>
 						</div>
@@ -76,7 +76,7 @@ $appointkit_deleted = isset( $_GET['deleted'] );
 						<?php
 						printf(
 							/* translators: 1: buffer before in minutes, 2: buffer after in minutes */
-							esc_html__( '%1$d min before, %2$d min after', 'appointflow' ),
+							esc_html__( '%1$d min before, %2$d min after', 'slotkit' ),
 							absint( $appointkit_service->buffer_before ),
 							absint( $appointkit_service->buffer_after )
 						);
@@ -84,7 +84,7 @@ $appointkit_deleted = isset( $_GET['deleted'] );
 					</td>
 					<td>
 						<span class="appointkit-status appointkit-status--<?php echo esc_attr( $appointkit_service->status ); ?>">
-							<?php echo esc_html( 'active' === $appointkit_service->status ? __( 'Active', 'appointflow' ) : __( 'Inactive', 'appointflow' ) ); ?>
+							<?php echo esc_html( 'active' === $appointkit_service->status ? __( 'Active', 'slotkit' ) : __( 'Inactive', 'slotkit' ) ); ?>
 						</span>
 					</td>
 				</tr>

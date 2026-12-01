@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/assets/cover.svg" alt="AppointFlow cover" width="100%">
+  <img src="docs/assets/cover.svg" alt="SlotKit cover" width="100%">
 </p>
 
 <p align="center">
-  <img src="docs/assets/logo.svg" alt="AppointFlow logo" width="96" height="96">
+  <img src="docs/assets/logo.svg" alt="SlotKit logo" width="96" height="96">
 </p>
 
-# AppointFlow
+# SlotKit
 
 **Free appointment booking plugin for WordPress.** Services, staff, availability rules, Stripe payments, Google Calendar sync, and email notifications — all in one plugin with no SaaS fees and no external dependencies.
 
@@ -18,7 +18,7 @@
 
 ## What it does
 
-AppointFlow adds a fully-featured booking system to any WordPress site. Your customers pick a service, choose a staff member, pick an available time slot, pay via Stripe, and receive a confirmation email — all without leaving your site.
+SlotKit adds a fully-featured booking system to any WordPress site. Your customers pick a service, choose a staff member, pick an available time slot, pay via Stripe, and receive a confirmation email — all without leaving your site.
 
 **Typical use cases:** hair salons, physiotherapy clinics, coaching sessions, photography studios, legal consultations, tutoring, fitness classes.
 
@@ -61,7 +61,7 @@ AppointFlow adds a fully-featured booking system to any WordPress site. Your cus
 ### Calendar & Notifications
 - Google Calendar free/busy sync — blocks times when a staff member is busy in Google Calendar
 - Confirmation, cancellation, and reminder emails for both customers and staff
-- Customisable email templates in **AppointFlow → Settings → Emails**
+- Customisable email templates in **SlotKit → Settings → Emails**
 - WP-Cron reminders sent 24 hours before each appointment
 
 ### Embedding
@@ -75,7 +75,7 @@ AppointFlow adds a fully-featured booking system to any WordPress site. Your cus
 
 ### From WordPress.org (recommended)
 1. Go to **Plugins → Add New** in your WordPress admin
-2. Search for **AppointFlow**
+2. Search for **SlotKit**
 3. Click **Install Now** then **Activate**
 
 ### Manual install
@@ -89,7 +89,7 @@ AppointFlow adds a fully-featured booking system to any WordPress site. Your cus
 
 ### Step 1 — Configure Stripe
 
-1. Go to **AppointFlow → Settings → Payments**
+1. Go to **SlotKit → Settings → Payments**
 2. Enter your **Stripe Publishable Key** and **Secret Key**
    - Test keys: `pk_test_…` / `sk_test_…` (from [dashboard.stripe.com/test/apikeys](https://dashboard.stripe.com/test/apikeys))
    - Live keys: `pk_live_…` / `sk_live_…` (from [dashboard.stripe.com/apikeys](https://dashboard.stripe.com/apikeys))
@@ -99,25 +99,25 @@ AppointFlow adds a fully-featured booking system to any WordPress site. Your cus
 1. In Stripe Dashboard → Developers → Webhooks → Add endpoint
 2. URL: `https://yoursite.com/wp-json/appointkit/v1/stripe-webhook`
 3. Events to listen for: `payment_intent.succeeded`, `payment_intent.payment_failed`
-4. Copy the **Signing Secret** and paste it into **AppointFlow → Settings → Stripe Webhook Secret**
+4. Copy the **Signing Secret** and paste it into **SlotKit → Settings → Stripe Webhook Secret**
 
 ### Step 2 — Add your staff
 
-1. Go to **AppointFlow → Staff → Add New**
+1. Go to **SlotKit → Staff → Add New**
 2. Fill in name, email, and timezone
 3. Set weekly working hours (e.g. Mon–Fri 9:00–17:00)
 4. Optionally connect their Google Calendar (see Google Calendar setup below)
 
 ### Step 3 — Add your services
 
-1. Go to **AppointFlow → Services → Add New**
+1. Go to **SlotKit → Services → Add New**
 2. Set the service name, duration, price, and buffer time
 3. Select which staff members can provide this service
 4. Choose the slot interval (how often booking slots appear)
 
 ### Step 4 — Embed the booking form
 
-Add the Gutenberg block (**AppointFlow Booking Form**) to any page, or use the shortcode:
+Add the Gutenberg block (**SlotKit Booking Form**) to any page, or use the shortcode:
 
 ```
 [appointkit_form]
@@ -131,7 +131,7 @@ That's it — the form is live.
 
 Connecting a staff member's Google Calendar blocks their busy times automatically — no manual entering of holidays or blocked dates needed.
 
-1. Go to **AppointFlow → Settings → Integrations → Google Calendar**
+1. Go to **SlotKit → Settings → Integrations → Google Calendar**
 2. Create a Google Cloud project at [console.cloud.google.com](https://console.cloud.google.com)
 3. Enable the **Google Calendar API**
 4. Create OAuth 2.0 credentials (Web application)
@@ -139,7 +139,7 @@ Connecting a staff member's Google Calendar blocks their busy times automaticall
 5. Copy the Client ID and Secret into the settings
 6. Click **Connect Google Calendar** for each staff member and authorise access
 
-AppointFlow only reads free/busy data — it never creates or modifies events in Google Calendar.
+SlotKit only reads free/busy data — it never creates or modifies events in Google Calendar.
 
 ---
 
@@ -207,7 +207,7 @@ Requires either admin authentication or the booking's `token` (as a query/body p
 
 ## Developer hooks
 
-AppointFlow is built for extensibility. Every major event fires a documented action or filter.
+SlotKit is built for extensibility. Every major event fires a documented action or filter.
 
 ### Actions
 ```php
@@ -260,13 +260,13 @@ Yes — if no Stripe keys are configured, the booking flow skips payment and con
 Yes — guest booking is supported by default. No WordPress account is required.
 
 **How does "any staff" mode work?**
-If `staff_id` is omitted from a booking request (or the customer picks "Any" in the form), AppointFlow finds the first available staff member for the requested slot.
+If `staff_id` is omitted from a booking request (or the customer picks "Any" in the form), SlotKit finds the first available staff member for the requested slot.
 
 **Does it support multiple locations?**
-The free plugin has a single location. [AppointFlow Pro](https://hub.arunrajiah.com/products/appointkit-pro) adds multi-location support with per-location staff and service scoping.
+The free plugin has a single location. [SlotKit Pro](https://hub.arunrajiah.com/products/appointkit-pro) adds multi-location support with per-location staff and service scoping.
 
 **Can I send SMS reminders?**
-SMS notifications via Twilio are available in [AppointFlow Pro](https://hub.arunrajiah.com/products/appointkit-pro).
+SMS notifications via Twilio are available in [SlotKit Pro](https://hub.arunrajiah.com/products/appointkit-pro).
 
 **Is the plugin GDPR-friendly?**
 Customer data is stored only in your own WordPress database. No data is sent to third parties except Stripe (for payments) and Google (if you connect Google Calendar). Both are processor relationships you control.
@@ -275,7 +275,7 @@ Customer data is stored only in your own WordPress database. No data is sent to 
 
 ## Upgrading to Pro
 
-[AppointFlow Pro](https://hub.arunrajiah.com/products/appointkit-pro) extends the free plugin with 15 modules:
+[SlotKit Pro](https://hub.arunrajiah.com/products/appointkit-pro) extends the free plugin with 15 modules:
 
 | Module | What it adds |
 |--------|-------------|

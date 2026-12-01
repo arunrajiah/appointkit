@@ -2,7 +2,7 @@
 /**
  * Conflict checker — last-second double-booking guard.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;

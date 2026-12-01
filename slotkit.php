@@ -1,14 +1,14 @@
 <?php
 /**
- * AppointFlow – Appointment Booking & Scheduling
+ * SlotKit – Appointment Booking & Scheduling
  *
- * @package           AppointFlow
+ * @package           SlotKit
  * @author            Arun Rajiah
  * @copyright         2024 Arun Rajiah
  * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
- * Plugin Name:       AppointFlow
+ * Plugin Name:       SlotKit
  * Plugin URI:        https://github.com/arunrajiah/appointkit
  * Description:       Complete appointment booking and scheduling system for WordPress. Unlimited services, staff, and bookings. Stripe payments, Google Calendar sync, email notifications.
  * Version:           1.0.0
@@ -16,7 +16,7 @@
  * Requires PHP:      7.4
  * Author:            Arun Rajiah
  * Author URI:        https://arunrajiah.com
- * Text Domain:       appointflow
+ * Text Domain:       slotkit
  * Domain Path:       /languages
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html

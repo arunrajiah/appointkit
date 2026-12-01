@@ -4,7 +4,7 @@
  *
  * Variables available: $staff_list (AppointKit_Staff[]).
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -15,34 +15,34 @@ $appointkit_deleted = isset( $_GET['deleted'] );
 // phpcs:enable WordPress.Security.NonceVerification.Recommended
 ?>
 <div class="wrap appointkit-admin">
-	<h1 class="wp-heading-inline"><?php esc_html_e( 'Staff', 'appointflow' ); ?></h1>
+	<h1 class="wp-heading-inline"><?php esc_html_e( 'Staff', 'slotkit' ); ?></h1>
 	<a href="<?php echo esc_url( admin_url( 'admin.php?page=appointkit-staff&action=new' ) ); ?>" class="page-title-action">
-		<?php esc_html_e( 'Add New', 'appointflow' ); ?>
+		<?php esc_html_e( 'Add New', 'slotkit' ); ?>
 	</a>
 	<hr class="wp-header-end">
 
 	<?php if ( $appointkit_saved ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Staff member saved.', 'appointflow' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Staff member saved.', 'slotkit' ); ?></p></div>
 	<?php endif; ?>
 	<?php if ( $appointkit_deleted ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Staff member deleted.', 'appointflow' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Staff member deleted.', 'slotkit' ); ?></p></div>
 	<?php endif; ?>
 
 	<table class="wp-list-table widefat fixed striped table-view-list">
 		<thead>
 			<tr>
-				<th scope="col" class="column-primary"><?php esc_html_e( 'Name', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Email', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Timezone', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Google Calendar', 'appointflow' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Status', 'appointflow' ); ?></th>
+				<th scope="col" class="column-primary"><?php esc_html_e( 'Name', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Email', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Timezone', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Google Calendar', 'slotkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Status', 'slotkit' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
 		<?php if ( empty( $staff_list ) ) : ?>
 			<tr class="no-items">
 				<td class="colspanchange" colspan="5">
-					<?php esc_html_e( 'No staff yet. Add a staff member, then set their availability.', 'appointflow' ); ?>
+					<?php esc_html_e( 'No staff yet. Add a staff member, then set their availability.', 'slotkit' ); ?>
 				</td>
 			</tr>
 		<?php else : ?>
@@ -60,14 +60,14 @@ $appointkit_deleted = isset( $_GET['deleted'] );
 						<strong><a href="<?php echo esc_url( $appointkit_edit_url ); ?>"><?php echo esc_html( $appointkit_member->name ); ?></a></strong>
 						<div class="row-actions">
 							<span class="edit">
-								<a href="<?php echo esc_url( $appointkit_edit_url ); ?>"><?php esc_html_e( 'Edit', 'appointflow' ); ?></a> |
+								<a href="<?php echo esc_url( $appointkit_edit_url ); ?>"><?php esc_html_e( 'Edit', 'slotkit' ); ?></a> |
 							</span>
 							<span class="view">
-								<a href="<?php echo esc_url( $appointkit_avail_url ); ?>"><?php esc_html_e( 'Availability', 'appointflow' ); ?></a> |
+								<a href="<?php echo esc_url( $appointkit_avail_url ); ?>"><?php esc_html_e( 'Availability', 'slotkit' ); ?></a> |
 							</span>
 							<span class="trash">
 								<a href="<?php echo esc_url( $appointkit_delete_url ); ?>" class="appointkit-confirm submitdelete">
-									<?php esc_html_e( 'Delete', 'appointflow' ); ?>
+									<?php esc_html_e( 'Delete', 'slotkit' ); ?>
 								</a>
 							</span>
 						</div>
@@ -82,14 +82,14 @@ $appointkit_deleted = isset( $_GET['deleted'] );
 					<td><?php echo esc_html( $appointkit_member->timezone ); ?></td>
 					<td>
 						<?php if ( ! empty( $appointkit_member->google_calendar_token ) ) : ?>
-							<span class="appointkit-status appointkit-status--active"><?php esc_html_e( 'Connected', 'appointflow' ); ?></span>
+							<span class="appointkit-status appointkit-status--active"><?php esc_html_e( 'Connected', 'slotkit' ); ?></span>
 						<?php else : ?>
-							<span class="appointkit-status appointkit-status--inactive"><?php esc_html_e( 'Not connected', 'appointflow' ); ?></span>
+							<span class="appointkit-status appointkit-status--inactive"><?php esc_html_e( 'Not connected', 'slotkit' ); ?></span>
 						<?php endif; ?>
 					</td>
 					<td>
 						<span class="appointkit-status appointkit-status--<?php echo esc_attr( $appointkit_member->status ); ?>">
-							<?php echo esc_html( 'active' === $appointkit_member->status ? __( 'Active', 'appointflow' ) : __( 'Inactive', 'appointflow' ) ); ?>
+							<?php echo esc_html( 'active' === $appointkit_member->status ? __( 'Active', 'slotkit' ) : __( 'Inactive', 'slotkit' ) ); ?>
 						</span>
 					</td>
 				</tr>

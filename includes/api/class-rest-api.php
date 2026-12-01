@@ -2,7 +2,7 @@
 /**
  * REST API endpoints.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -209,7 +209,7 @@ class AppointKit_REST_API {
 	public function get_booking( WP_REST_Request $request ) {
 		$booking = ( new AppointKit_Bookings_Repository() )->find( $request->get_param( 'id' ) );
 		if ( ! $booking ) {
-			return new WP_Error( 'not_found', __( 'Booking not found.', 'appointflow' ), array( 'status' => 404 ) );
+			return new WP_Error( 'not_found', __( 'Booking not found.', 'slotkit' ), array( 'status' => 404 ) );
 		}
 		return rest_ensure_response( $this->format_booking( $booking ) );
 	}
@@ -226,7 +226,7 @@ class AppointKit_REST_API {
 		$booking    = ( new AppointKit_Bookings_Repository() )->find( $booking_id );
 
 		if ( ! $booking || ( $email && strtolower( $booking->customer_email ) !== strtolower( $email ) ) ) {
-			return new WP_Error( 'not_found', __( 'Booking not found.', 'appointflow' ), array( 'status' => 404 ) );
+			return new WP_Error( 'not_found', __( 'Booking not found.', 'slotkit' ), array( 'status' => 404 ) );
 		}
 
 		$creator = new AppointKit_Booking_Creator();
@@ -342,7 +342,7 @@ class AppointKit_REST_API {
 		if ( ! appointkit_verify_booking_token( $booking, $token ) ) {
 			return new WP_Error(
 				'appointkit_forbidden',
-				__( 'A valid booking token is required.', 'appointflow' ),
+				__( 'A valid booking token is required.', 'slotkit' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
 		}
@@ -377,7 +377,7 @@ class AppointKit_REST_API {
 		if ( $count >= $limit ) {
 			return new WP_Error(
 				'appointkit_rate_limited',
-				__( 'Too many booking attempts. Please try again in a few minutes.', 'appointflow' ),
+				__( 'Too many booking attempts. Please try again in a few minutes.', 'slotkit' ),
 				array( 'status' => 429 )
 			);
 		}

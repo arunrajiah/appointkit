@@ -2,7 +2,7 @@
 /**
  * Fired during plugin activation.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;

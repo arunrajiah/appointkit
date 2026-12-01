@@ -2,7 +2,7 @@
 /**
  * Registers all actions and filters for the plugin.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;

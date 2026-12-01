@@ -1,4 +1,4 @@
-=== AppointFlow ===
+=== SlotKit ===
 Contributors: arunrajiah
 Tags: appointments, booking, scheduling, calendar, stripe
 Requires at least: 6.2
@@ -12,7 +12,7 @@ Appointment booking and scheduling for WordPress. Unlimited services, staff and 
 
 == Description ==
 
-**AppointFlow** is a modern appointment booking plugin built for service businesses: clinics, salons, coaches, tutors, gyms, and consultants.
+**SlotKit** is a modern appointment booking plugin built for service businesses: clinics, salons, coaches, tutors, gyms, and consultants.
 
 **Free features:**
 
@@ -29,7 +29,7 @@ Appointment booking and scheduling for WordPress. Unlimited services, staff and 
 * Customer "My Bookings" page — view and cancel upcoming appointments
 * WordPress.org compliant — GPL v2, no ads, no phoning home
 
-**AppointFlow Pro adds:**
+**SlotKit Pro adds:**
 
 * SMS notifications (Twilio)
 * Recurring appointments
@@ -47,7 +47,7 @@ Appointment booking and scheduling for WordPress. Unlimited services, staff and 
 
 == External services ==
 
-AppointFlow stores all booking data in your own WordPress database and does not phone home. Two optional integrations contact external services, and only after you enable them in **AppointFlow → Settings**:
+SlotKit stores all booking data in your own WordPress database and does not phone home. Two optional integrations contact external services, and only after you enable them in **SlotKit → Settings**:
 
 **Stripe** (card payments). Used to charge customers for paid services.
 
@@ -65,18 +65,18 @@ If you leave both integrations unconfigured, no request is made to any third par
 
 == Installation ==
 
-1. Upload the `appointflow` folder to `/wp-content/plugins/`.
+1. Upload the `slotkit` folder to `/wp-content/plugins/`.
 2. Activate the plugin through the **Plugins** menu.
-3. Go to **AppointFlow → Services** and add your first service.
-4. Go to **AppointFlow → Staff** and add your staff members.
-5. Set their availability under **AppointFlow → Availability**.
-6. Add the `[appointkit_form]` shortcode to any page, or use the **AppointFlow Booking Form** block.
+3. Go to **SlotKit → Services** and add your first service.
+4. Go to **SlotKit → Staff** and add your staff members.
+5. Set their availability under **SlotKit → Availability**.
+6. Add the `[appointkit_form]` shortcode to any page, or use the **SlotKit Booking Form** block.
 
 == Frequently Asked Questions ==
 
 = Does this work without Stripe? =
 
-Yes. If you leave Stripe unconfigured, appointments are confirmed without requiring payment. Add Stripe keys in **AppointFlow → Settings** whenever you're ready.
+Yes. If you leave Stripe unconfigured, appointments are confirmed without requiring payment. Add Stripe keys in **SlotKit → Settings** whenever you're ready.
 
 = Can customers book from any page? =
 
@@ -84,7 +84,7 @@ Yes. Use the `[appointkit_form]` shortcode or the Gutenberg block. You can pre-s
 
 = How do I add Google Calendar sync? =
 
-Go to **AppointFlow → Staff**, edit a staff member, and click **Connect Google Calendar**. You'll need to set up a Google OAuth app first — see the plugin documentation.
+Go to **SlotKit → Staff**, edit a staff member, and click **Connect Google Calendar**. You'll need to set up a Google OAuth app first — see the plugin documentation.
 
 = Is my data stored locally? =
 

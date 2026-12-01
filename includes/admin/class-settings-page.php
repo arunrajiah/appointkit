@@ -2,7 +2,7 @@
 /**
  * Settings admin page.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,7 +18,7 @@ class AppointKit_Settings_Page {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointflow' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'slotkit' ) );
 		}
 
 		$settings = $this->get_settings();
@@ -33,7 +33,7 @@ class AppointKit_Settings_Page {
 			return;
 		}
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['appointkit_settings_nonce'] ) ), 'appointkit_save_settings' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
+			wp_die( esc_html__( 'Security check failed.', 'slotkit' ) );
 		}
 		$this->handle_save();
 	}

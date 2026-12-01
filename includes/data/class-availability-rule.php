@@ -2,7 +2,7 @@
 /**
  * Availability rule data model.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;

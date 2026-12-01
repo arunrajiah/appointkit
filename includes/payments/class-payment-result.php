@@ -2,7 +2,7 @@
 /**
  * Payment result value object.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -2,7 +2,7 @@
 /**
  * Customer booking cancelled email.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -36,7 +36,7 @@ class AppointKit_Customer_Booking_Cancelled {
 
 		$subject = sprintf(
 			/* translators: %s: site name */
-			__( 'Booking Cancelled – %s', 'appointflow' ),
+			__( 'Booking Cancelled – %s', 'slotkit' ),
 			get_bloginfo( 'name' )
 		);
 

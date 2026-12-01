@@ -2,7 +2,7 @@
 /**
  * Staff booking assigned email.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -41,7 +41,7 @@ class AppointKit_Staff_Booking_Assigned {
 
 		$subject = sprintf(
 			/* translators: %s: customer name */
-			__( 'New Booking from %s', 'appointflow' ),
+			__( 'New Booking from %s', 'slotkit' ),
 			$booking->customer_name
 		);
 

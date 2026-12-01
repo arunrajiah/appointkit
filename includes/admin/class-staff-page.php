@@ -2,7 +2,7 @@
 /**
  * Staff admin page.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -38,7 +38,7 @@ class AppointKit_Staff_Page {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointflow' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'slotkit' ) );
 		}
 
 		$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : 'list';
@@ -80,7 +80,7 @@ class AppointKit_Staff_Page {
 			return;
 		}
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['appointkit_staff_nonce'] ) ), 'appointkit_save_staff' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
+			wp_die( esc_html__( 'Security check failed.', 'slotkit' ) );
 		}
 
 		$this->save_from_post();
@@ -108,7 +108,7 @@ class AppointKit_Staff_Page {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( empty( $staff->name ) ) {
-			self::$errors = array( __( 'Staff name is required.', 'appointflow' ) );
+			self::$errors = array( __( 'Staff name is required.', 'slotkit' ) );
 			self::$posted = $staff;
 			return;
 		}
@@ -141,7 +141,7 @@ class AppointKit_Staff_Page {
 			exit;
 		}
 		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'appointkit_delete_staff_' . $staff_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
+			wp_die( esc_html__( 'Security check failed.', 'slotkit' ) );
 		}
 		$this->repo->delete( $staff_id );
 		wp_safe_redirect( add_query_arg( array( 'page' => 'appointkit-staff', 'deleted' => 1 ), admin_url( 'admin.php' ) ) );
@@ -151,7 +151,7 @@ class AppointKit_Staff_Page {
 	private function handle_gcal_connect() {
 		$staff_id = absint( $_GET['id'] ?? 0 );
 		if ( ! $staff_id || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'appointkit_gcal_connect_' . $staff_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
+			wp_die( esc_html__( 'Security check failed.', 'slotkit' ) );
 		}
 		$auth_url = $this->gcal->get_auth_url( $staff_id );
 		wp_redirect( $auth_url ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect
@@ -165,7 +165,7 @@ class AppointKit_Staff_Page {
 		$staff_id = absint( $parts[1] ?? 0 );
 
 		if ( ! wp_verify_nonce( $nonce, 'appointkit_gcal_' . $staff_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
+			wp_die( esc_html__( 'Security check failed.', 'slotkit' ) );
 		}
 
 		$code  = sanitize_text_field( wp_unslash( $_GET['code'] ?? '' ) );
@@ -181,7 +181,7 @@ class AppointKit_Staff_Page {
 	private function handle_gcal_disconnect() {
 		$staff_id = absint( $_GET['id'] ?? 0 );
 		if ( ! $staff_id || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'appointkit_gcal_disconnect_' . $staff_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
+			wp_die( esc_html__( 'Security check failed.', 'slotkit' ) );
 		}
 
 		$staff = $this->repo->find( $staff_id );

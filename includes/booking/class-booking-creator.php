@@ -2,7 +2,7 @@
 /**
  * Booking creator — orchestrates slot validation, payment, and confirmation.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -72,7 +72,7 @@ class AppointKit_Booking_Creator {
 		foreach ( $required as $field ) {
 			if ( empty( $data[ $field ] ) ) {
 				/* translators: %s: field name */
-				return new WP_Error( 'missing_field', sprintf( __( 'Missing required field: %s', 'appointflow' ), $field ) );
+				return new WP_Error( 'missing_field', sprintf( __( 'Missing required field: %s', 'slotkit' ), $field ) );
 			}
 		}
 
@@ -82,12 +82,12 @@ class AppointKit_Booking_Creator {
 
 		$service = $this->services_repo->find( $service_id );
 		if ( ! $service ) {
-			return new WP_Error( 'invalid_service', __( 'Service not found.', 'appointflow' ) );
+			return new WP_Error( 'invalid_service', __( 'Service not found.', 'slotkit' ) );
 		}
 
 		$staff = $this->staff_repo->find( $staff_id );
 		if ( ! $staff ) {
-			return new WP_Error( 'invalid_staff', __( 'Staff member not found.', 'appointflow' ) );
+			return new WP_Error( 'invalid_staff', __( 'Staff member not found.', 'slotkit' ) );
 		}
 
 		// Compute end time from service duration.
@@ -98,7 +98,7 @@ class AppointKit_Booking_Creator {
 
 		// Check slot is still available (race-condition guard).
 		if ( ! $this->conflict_checker->is_free( $staff_id, $start_utc, $end_utc ) ) {
-			return new WP_Error( 'slot_taken', __( 'Sorry, that time slot is no longer available. Please choose another.', 'appointflow' ) );
+			return new WP_Error( 'slot_taken', __( 'Sorry, that time slot is no longer available. Please choose another.', 'slotkit' ) );
 		}
 
 		// Build the booking model.
@@ -129,7 +129,7 @@ class AppointKit_Booking_Creator {
 		// Insert the booking row (pending status).
 		$booking->id = $this->bookings_repo->save( $booking );
 		if ( ! $booking->id ) {
-			return new WP_Error( 'db_error', __( 'Could not create booking. Please try again.', 'appointflow' ) );
+			return new WP_Error( 'db_error', __( 'Could not create booking. Please try again.', 'slotkit' ) );
 		}
 
 		do_action( 'appointkit_booking_created', $booking );
@@ -181,10 +181,10 @@ class AppointKit_Booking_Creator {
 	public function cancel( $booking_id, $reason = '' ) {
 		$booking = $this->bookings_repo->find( $booking_id );
 		if ( ! $booking ) {
-			return new WP_Error( 'not_found', __( 'Booking not found.', 'appointflow' ) );
+			return new WP_Error( 'not_found', __( 'Booking not found.', 'slotkit' ) );
 		}
 		if ( in_array( $booking->status, array( 'cancelled', 'completed' ), true ) ) {
-			return new WP_Error( 'invalid_status', __( 'This booking cannot be cancelled.', 'appointflow' ) );
+			return new WP_Error( 'invalid_status', __( 'This booking cannot be cancelled.', 'slotkit' ) );
 		}
 
 		$this->bookings_repo->update_status( $booking_id, 'cancelled' );

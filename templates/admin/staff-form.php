@@ -5,7 +5,7 @@
  * Variables available: $staff (AppointKit_Staff), $staff_id (int), $services (AppointKit_Service[]),
  * $errors (string[]), $timezones (string[]).
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -15,12 +15,12 @@ $appointkit_gcal_notice = isset( $_GET['gcal'] ) ? sanitize_text_field( wp_unsla
 $appointkit_selected    = array_map( 'absint', (array) $staff->service_ids );
 ?>
 <div class="wrap appointkit-admin">
-	<h1><?php echo esc_html( $staff_id ? __( 'Edit Staff Member', 'appointflow' ) : __( 'Add Staff Member', 'appointflow' ) ); ?></h1>
+	<h1><?php echo esc_html( $staff_id ? __( 'Edit Staff Member', 'slotkit' ) : __( 'Add Staff Member', 'slotkit' ) ); ?></h1>
 
 	<?php if ( 'connected' === $appointkit_gcal_notice ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Google Calendar connected.', 'appointflow' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Google Calendar connected.', 'slotkit' ); ?></p></div>
 	<?php elseif ( 'disconnected' === $appointkit_gcal_notice ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Google Calendar disconnected.', 'appointflow' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Google Calendar disconnected.', 'slotkit' ); ?></p></div>
 	<?php endif; ?>
 
 	<?php if ( ! empty( $errors ) ) : ?>
@@ -37,29 +37,29 @@ $appointkit_selected    = array_map( 'absint', (array) $staff->service_ids );
 		<table class="form-table" role="presentation">
 			<tbody>
 				<tr>
-					<th scope="row"><label for="appointkit-staff-name"><?php esc_html_e( 'Name', 'appointflow' ); ?> <span class="description">(<?php esc_html_e( 'required', 'appointflow' ); ?>)</span></label></th>
+					<th scope="row"><label for="appointkit-staff-name"><?php esc_html_e( 'Name', 'slotkit' ); ?> <span class="description">(<?php esc_html_e( 'required', 'slotkit' ); ?>)</span></label></th>
 					<td><input name="name" type="text" id="appointkit-staff-name" required value="<?php echo esc_attr( $staff->name ); ?>" class="regular-text"></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="appointkit-staff-email"><?php esc_html_e( 'Email', 'appointflow' ); ?></label></th>
+					<th scope="row"><label for="appointkit-staff-email"><?php esc_html_e( 'Email', 'slotkit' ); ?></label></th>
 					<td>
 						<input name="email" type="email" id="appointkit-staff-email" value="<?php echo esc_attr( $staff->email ); ?>" class="regular-text">
-						<p class="description"><?php esc_html_e( 'Booking notifications for this staff member are sent here.', 'appointflow' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Booking notifications for this staff member are sent here.', 'slotkit' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="appointkit-staff-phone"><?php esc_html_e( 'Phone', 'appointflow' ); ?></label></th>
+					<th scope="row"><label for="appointkit-staff-phone"><?php esc_html_e( 'Phone', 'slotkit' ); ?></label></th>
 					<td><input name="phone" type="tel" id="appointkit-staff-phone" value="<?php echo esc_attr( $staff->phone ); ?>" class="regular-text"></td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="appointkit-staff-bio"><?php esc_html_e( 'Bio', 'appointflow' ); ?></label></th>
+					<th scope="row"><label for="appointkit-staff-bio"><?php esc_html_e( 'Bio', 'slotkit' ); ?></label></th>
 					<td>
 						<textarea name="bio" id="appointkit-staff-bio" rows="4" class="large-text"><?php echo esc_textarea( $staff->bio ); ?></textarea>
-						<p class="description"><?php esc_html_e( 'Shown to customers when they pick a staff member.', 'appointflow' ); ?></p>
+						<p class="description"><?php esc_html_e( 'Shown to customers when they pick a staff member.', 'slotkit' ); ?></p>
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="appointkit-staff-timezone"><?php esc_html_e( 'Timezone', 'appointflow' ); ?></label></th>
+					<th scope="row"><label for="appointkit-staff-timezone"><?php esc_html_e( 'Timezone', 'slotkit' ); ?></label></th>
 					<td>
 						<select name="timezone" id="appointkit-staff-timezone">
 							<?php foreach ( $timezones as $appointkit_tz ) : ?>
@@ -71,12 +71,12 @@ $appointkit_selected    = array_map( 'absint', (array) $staff->service_ids );
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Services offered', 'appointflow' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Services offered', 'slotkit' ); ?></th>
 					<td>
 						<fieldset>
-							<legend class="screen-reader-text"><?php esc_html_e( 'Services offered', 'appointflow' ); ?></legend>
+							<legend class="screen-reader-text"><?php esc_html_e( 'Services offered', 'slotkit' ); ?></legend>
 							<?php if ( empty( $services ) ) : ?>
-								<p class="description"><?php esc_html_e( 'No services exist yet. Create a service first.', 'appointflow' ); ?></p>
+								<p class="description"><?php esc_html_e( 'No services exist yet. Create a service first.', 'slotkit' ); ?></p>
 							<?php else : ?>
 								<?php foreach ( $services as $appointkit_service ) : ?>
 									<label style="display:block;margin-bottom:4px;">
@@ -90,11 +90,11 @@ $appointkit_selected    = array_map( 'absint', (array) $staff->service_ids );
 					</td>
 				</tr>
 				<tr>
-					<th scope="row"><label for="appointkit-staff-status"><?php esc_html_e( 'Status', 'appointflow' ); ?></label></th>
+					<th scope="row"><label for="appointkit-staff-status"><?php esc_html_e( 'Status', 'slotkit' ); ?></label></th>
 					<td>
 						<select name="status" id="appointkit-staff-status">
-							<option value="active" <?php selected( $staff->status, 'active' ); ?>><?php esc_html_e( 'Active', 'appointflow' ); ?></option>
-							<option value="inactive" <?php selected( $staff->status, 'inactive' ); ?>><?php esc_html_e( 'Inactive', 'appointflow' ); ?></option>
+							<option value="active" <?php selected( $staff->status, 'active' ); ?>><?php esc_html_e( 'Active', 'slotkit' ); ?></option>
+							<option value="inactive" <?php selected( $staff->status, 'inactive' ); ?>><?php esc_html_e( 'Inactive', 'slotkit' ); ?></option>
 						</select>
 					</td>
 				</tr>
@@ -102,46 +102,46 @@ $appointkit_selected    = array_map( 'absint', (array) $staff->service_ids );
 		</table>
 
 		<p class="submit">
-			<?php submit_button( __( 'Save Staff Member', 'appointflow' ), 'primary', 'submit', false ); ?>
+			<?php submit_button( __( 'Save Staff Member', 'slotkit' ), 'primary', 'submit', false ); ?>
 			<a href="<?php echo esc_url( admin_url( 'admin.php?page=appointkit-staff' ) ); ?>" class="button button-secondary">
-				<?php esc_html_e( 'Cancel', 'appointflow' ); ?>
+				<?php esc_html_e( 'Cancel', 'slotkit' ); ?>
 			</a>
 		</p>
 	</form>
 
 	<?php if ( $staff_id ) : ?>
 		<hr>
-		<h2><?php esc_html_e( 'Google Calendar', 'appointflow' ); ?></h2>
+		<h2><?php esc_html_e( 'Google Calendar', 'slotkit' ); ?></h2>
 		<p class="description">
-			<?php esc_html_e( 'Connecting a calendar lets AppointFlow read busy times so this staff member is never double-booked.', 'appointflow' ); ?>
+			<?php esc_html_e( 'Connecting a calendar lets SlotKit read busy times so this staff member is never double-booked.', 'slotkit' ); ?>
 		</p>
 		<?php if ( ! empty( $staff->google_calendar_token ) ) : ?>
 			<p>
 				<a class="button appointkit-confirm" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=appointkit-staff&action=gcal_disconnect&id=' . absint( $staff_id ) ), 'appointkit_gcal_disconnect_' . absint( $staff_id ) ) ); ?>">
-					<?php esc_html_e( 'Disconnect Google Calendar', 'appointflow' ); ?>
+					<?php esc_html_e( 'Disconnect Google Calendar', 'slotkit' ); ?>
 				</a>
 			</p>
 		<?php elseif ( get_option( 'appointkit_google_client_id', '' ) ) : ?>
 			<p>
 				<a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=appointkit-staff&action=gcal_connect&id=' . absint( $staff_id ) ), 'appointkit_gcal_connect_' . absint( $staff_id ) ) ); ?>">
-					<?php esc_html_e( 'Connect Google Calendar', 'appointflow' ); ?>
+					<?php esc_html_e( 'Connect Google Calendar', 'slotkit' ); ?>
 				</a>
 			</p>
 		<?php else : ?>
 			<p class="description">
 				<?php
 				printf(
-					/* translators: %s: link to the AppointFlow settings page */
-					esc_html__( 'Add a Google client ID in %s first.', 'appointflow' ),
-					'<a href="' . esc_url( admin_url( 'admin.php?page=appointkit-settings' ) ) . '">' . esc_html__( 'Settings', 'appointflow' ) . '</a>'
+					/* translators: %s: link to the SlotKit settings page */
+					esc_html__( 'Add a Google client ID in %s first.', 'slotkit' ),
+					'<a href="' . esc_url( admin_url( 'admin.php?page=appointkit-settings' ) ) . '">' . esc_html__( 'Settings', 'slotkit' ) . '</a>'
 				);
 				?>
 			</p>
 		<?php endif; ?>
 
 		<?php if ( ! empty( $staff->ical_token ) ) : ?>
-			<h2><?php esc_html_e( 'iCal feed', 'appointflow' ); ?></h2>
-			<p class="description"><?php esc_html_e( 'Subscribe to this URL in any calendar app to see this staff member’s bookings.', 'appointflow' ); ?></p>
+			<h2><?php esc_html_e( 'iCal feed', 'slotkit' ); ?></h2>
+			<p class="description"><?php esc_html_e( 'Subscribe to this URL in any calendar app to see this staff member’s bookings.', 'slotkit' ); ?></p>
 			<p>
 				<input type="text" class="large-text code" readonly
 					value="<?php echo esc_url( home_url( '/appointkit/ical/' . $staff->ical_token . '.ics' ) ); ?>"

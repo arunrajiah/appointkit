@@ -2,7 +2,7 @@
 /**
  * Tests for AppointKit_Timezone utility.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 class Test_Timezone extends WP_UnitTestCase {

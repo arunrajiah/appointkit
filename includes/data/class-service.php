@@ -2,7 +2,7 @@
 /**
  * Service data model.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;

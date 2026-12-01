@@ -2,7 +2,7 @@
 /**
  * Admin calendar view.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -17,11 +17,11 @@ class AppointKit_Calendar_View {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointflow' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'slotkit' ) );
 		}
 
 		// The calendar grid is drawn by assets/js/admin.js, which AppointKit_Admin has
-		// already enqueued (as 'appointkit-admin') for every AppointFlow screen. Localizing
+		// already enqueued (as 'appointkit-admin') for every SlotKit screen. Localizing
 		// onto that same handle avoids loading the file twice under two handles.
 		wp_localize_script(
 			'appointkit-admin',
@@ -32,7 +32,7 @@ class AppointKit_Calendar_View {
 				'initialView' => 'timeGridWeek',
 				'locale'      => get_locale(),
 				'i18n'        => array(
-					'rescheduleNotice' => __( 'Drag to reschedule this booking.', 'appointflow' ),
+					'rescheduleNotice' => __( 'Drag to reschedule this booking.', 'slotkit' ),
 				),
 			)
 		);

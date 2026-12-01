@@ -9,7 +9,7 @@
          convertWarningsToExceptions="true"
 >
     <testsuites>
-        <testsuite name="AppointFlow Test Suite">
+        <testsuite name="SlotKit Test Suite">
             <directory suffix=".php">./tests/phpunit</directory>
         </testsuite>
     </testsuites>

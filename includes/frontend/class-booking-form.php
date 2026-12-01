@@ -2,7 +2,7 @@
 /**
  * Booking form renderer.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -64,17 +64,17 @@ class AppointKit_Booking_Form {
 				'stripePublishableKey' => appointkit_get_stripe_pk(),
 				'currency'          => get_option( 'appointkit_currency', 'usd' ),
 				'i18n'              => array(
-					'selectService'  => __( 'Select a service', 'appointflow' ),
-					'selectStaff'    => __( 'Select a staff member', 'appointflow' ),
-					'selectDate'     => __( 'Select a date', 'appointflow' ),
-					'selectTime'     => __( 'Select a time', 'appointflow' ),
-					'fillDetails'    => __( 'Enter your details', 'appointflow' ),
-					'payAndConfirm'  => __( 'Pay & Confirm', 'appointflow' ),
-					'confirm'        => __( 'Confirm Booking', 'appointflow' ),
-					'loading'        => __( 'Loading…', 'appointflow' ),
-					'noSlots'        => __( 'No available times for this date. Please choose another date.', 'appointflow' ),
-					'errorOccurred'  => __( 'An error occurred. Please try again.', 'appointflow' ),
-					'anyStaff'       => __( 'Any available', 'appointflow' ),
+					'selectService'  => __( 'Select a service', 'slotkit' ),
+					'selectStaff'    => __( 'Select a staff member', 'slotkit' ),
+					'selectDate'     => __( 'Select a date', 'slotkit' ),
+					'selectTime'     => __( 'Select a time', 'slotkit' ),
+					'fillDetails'    => __( 'Enter your details', 'slotkit' ),
+					'payAndConfirm'  => __( 'Pay & Confirm', 'slotkit' ),
+					'confirm'        => __( 'Confirm Booking', 'slotkit' ),
+					'loading'        => __( 'Loading…', 'slotkit' ),
+					'noSlots'        => __( 'No available times for this date. Please choose another date.', 'slotkit' ),
+					'errorOccurred'  => __( 'An error occurred. Please try again.', 'slotkit' ),
+					'anyStaff'       => __( 'Any available', 'slotkit' ),
 				),
 			)
 		);

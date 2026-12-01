@@ -4,7 +4,7 @@
  *
  * Variables available: $booking.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -16,36 +16,36 @@ $business_name = esc_html( get_option( 'appointkit_business_name', get_bloginfo(
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo esc_attr( get_locale() ); ?>">
-<head><meta charset="UTF-8"><title><?php esc_html_e( 'New Booking', 'appointflow' ); ?></title></head>
+<head><meta charset="UTF-8"><title><?php esc_html_e( 'New Booking', 'slotkit' ); ?></title></head>
 <body style="font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px;">
 <table width="600" cellpadding="0" cellspacing="0" style="margin: 0 auto; background: #ffffff; border-radius: 8px; overflow: hidden;">
 	<tr><td style="background: #2c3e50; padding: 24px; text-align: center;">
 		<h1 style="color: #ffffff; margin: 0; font-size: 20px;"><?php
 			/* translators: %d: booking ID number */
-			printf( esc_html__( 'New Booking #%d', 'appointflow' ), (int) $booking->id );
+			printf( esc_html__( 'New Booking #%d', 'slotkit' ), (int) $booking->id );
 		?></h1>
 	</td></tr>
 	<tr><td style="padding: 32px;">
 		<table width="100%" cellpadding="8" cellspacing="0" style="border: 1px solid #eeeeee; border-radius: 4px;">
-			<tr><td style="color:#888888;width:140px;"><?php esc_html_e( 'Customer', 'appointflow' ); ?></td>
+			<tr><td style="color:#888888;width:140px;"><?php esc_html_e( 'Customer', 'slotkit' ); ?></td>
 				<td><?php echo esc_html( $booking->customer_name ); ?> &lt;<?php echo esc_html( $booking->customer_email ); ?>&gt;</td></tr>
 			<?php if ( $service ) : ?>
-			<tr style="background:#f9f9f9;"><td style="color:#888888;"><?php esc_html_e( 'Service', 'appointflow' ); ?></td>
+			<tr style="background:#f9f9f9;"><td style="color:#888888;"><?php esc_html_e( 'Service', 'slotkit' ); ?></td>
 				<td><?php echo esc_html( $service->name ); ?></td></tr>
 			<?php endif; ?>
 			<?php if ( $staff ) : ?>
-			<tr><td style="color:#888888;"><?php esc_html_e( 'Staff', 'appointflow' ); ?></td>
+			<tr><td style="color:#888888;"><?php esc_html_e( 'Staff', 'slotkit' ); ?></td>
 				<td><?php echo esc_html( $staff->name ); ?></td></tr>
 			<?php endif; ?>
-			<tr style="background:#f9f9f9;"><td style="color:#888888;"><?php esc_html_e( 'Date & Time', 'appointflow' ); ?></td>
+			<tr style="background:#f9f9f9;"><td style="color:#888888;"><?php esc_html_e( 'Date & Time', 'slotkit' ); ?></td>
 				<td><?php echo esc_html( $start_display ); ?></td></tr>
 			<?php if ( $booking->price > 0 ) : ?>
-			<tr><td style="color:#888888;"><?php esc_html_e( 'Amount', 'appointflow' ); ?></td>
+			<tr><td style="color:#888888;"><?php esc_html_e( 'Amount', 'slotkit' ); ?></td>
 				<td><?php echo esc_html( appointkit_format_price( $booking->price ) ); ?> &mdash; <?php echo esc_html( $booking->payment_status ); ?></td></tr>
 			<?php endif; ?>
 		</table>
 		<p style="margin-top:16px;">
-			<a href="<?php echo esc_url( admin_url( 'admin.php?page=appointkit&action=view&id=' . $booking->id ) ); ?>" style="background:#3788d8;color:#fff;padding:10px 20px;border-radius:4px;text-decoration:none;"><?php esc_html_e( 'View Booking', 'appointflow' ); ?></a>
+			<a href="<?php echo esc_url( admin_url( 'admin.php?page=appointkit&action=view&id=' . $booking->id ) ); ?>" style="background:#3788d8;color:#fff;padding:10px 20px;border-radius:4px;text-decoration:none;"><?php esc_html_e( 'View Booking', 'slotkit' ); ?></a>
 		</p>
 	</td></tr>
 	<tr><td style="padding: 16px 32px; background: #f9f9f9; text-align: center; font-size: 12px; color: #aaaaaa;">

@@ -4,7 +4,7 @@
  *
  * Variables available: $booking.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,26 +14,26 @@ $business_name = esc_html( get_option( 'appointkit_business_name', get_bloginfo(
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo esc_attr( get_locale() ); ?>">
-<head><meta charset="UTF-8"><title><?php esc_html_e( 'Booking Cancelled', 'appointflow' ); ?></title></head>
+<head><meta charset="UTF-8"><title><?php esc_html_e( 'Booking Cancelled', 'slotkit' ); ?></title></head>
 <body style="font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px;">
 <table width="600" cellpadding="0" cellspacing="0" style="margin: 0 auto; background: #ffffff; border-radius: 8px; overflow: hidden;">
 	<tr><td style="background: #e74c3c; padding: 24px; text-align: center;">
 		<h1 style="color: #ffffff; margin: 0; font-size: 22px;"><?php echo $business_name; // phpcs:ignore WordPress.Security.EscapeOutput ?></h1>
 	</td></tr>
 	<tr><td style="padding: 32px;">
-		<h2 style="color: #333333;"><?php esc_html_e( 'Booking Cancelled', 'appointflow' ); ?></h2>
+		<h2 style="color: #333333;"><?php esc_html_e( 'Booking Cancelled', 'slotkit' ); ?></h2>
 		<p style="color: #555555;"><?php
 			/* translators: %s: customer name */
-			printf( esc_html__( 'Hi %s,', 'appointflow' ), esc_html( $booking->customer_name ) );
+			printf( esc_html__( 'Hi %s,', 'slotkit' ), esc_html( $booking->customer_name ) );
 		?></p>
 		<p style="color: #555555;"><?php
 			printf(
 				/* translators: %s: formatted date/time */
-				esc_html__( 'Your appointment on %s has been cancelled.', 'appointflow' ),
+				esc_html__( 'Your appointment on %s has been cancelled.', 'slotkit' ),
 				esc_html( $start_display )
 			);
 		?></p>
-		<p style="color: #555555;"><?php esc_html_e( 'If you believe this is an error, please contact us.', 'appointflow' ); ?></p>
+		<p style="color: #555555;"><?php esc_html_e( 'If you believe this is an error, please contact us.', 'slotkit' ); ?></p>
 	</td></tr>
 	<tr><td style="padding: 16px 32px; background: #f9f9f9; text-align: center; font-size: 12px; color: #aaaaaa;">
 		<?php echo esc_html( $business_name ); ?> &mdash; <?php echo esc_url( home_url() ); ?>

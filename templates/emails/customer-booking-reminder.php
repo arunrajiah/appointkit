@@ -4,7 +4,7 @@
  *
  * Variables available: $booking.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -15,7 +15,7 @@ $hours         = (int) get_option( 'appointkit_reminder_hours_before', 24 );
 ?>
 <!DOCTYPE html>
 <html lang="<?php echo esc_attr( get_locale() ); ?>">
-<head><meta charset="UTF-8"><title><?php esc_html_e( 'Appointment Reminder', 'appointflow' ); ?></title></head>
+<head><meta charset="UTF-8"><title><?php esc_html_e( 'Appointment Reminder', 'slotkit' ); ?></title></head>
 <body style="font-family: Arial, sans-serif; background: #f4f4f4; margin: 0; padding: 20px;">
 <table width="600" cellpadding="0" cellspacing="0" style="margin: 0 auto; background: #ffffff; border-radius: 8px; overflow: hidden;">
 	<tr><td style="background: #27ae60; padding: 24px; text-align: center;">
@@ -25,15 +25,15 @@ $hours         = (int) get_option( 'appointkit_reminder_hours_before', 24 );
 		<h2 style="color: #333333;"><?php
 			printf(
 				/* translators: %d: hours before */
-				esc_html( _n( 'Reminder: Your appointment is in %d hour', 'Reminder: Your appointment is in %d hours', $hours, 'appointflow' ) ),
+				esc_html( _n( 'Reminder: Your appointment is in %d hour', 'Reminder: Your appointment is in %d hours', $hours, 'slotkit' ) ),
 				absint( $hours )
 			);
 		?></h2>
-		<p style="color: #555555;"><?php /* translators: %s: customer name */ printf( esc_html__( 'Hi %s,', 'appointflow' ), esc_html( $booking->customer_name ) ); ?></p>
+		<p style="color: #555555;"><?php /* translators: %s: customer name */ printf( esc_html__( 'Hi %s,', 'slotkit' ), esc_html( $booking->customer_name ) ); ?></p>
 		<p style="color: #555555;"><?php
 			printf(
 				/* translators: %s: formatted date/time */
-				esc_html__( 'This is a reminder that you have an appointment on %s.', 'appointflow' ),
+				esc_html__( 'This is a reminder that you have an appointment on %s.', 'slotkit' ),
 				esc_html( $start_display )
 			);
 		?></p>

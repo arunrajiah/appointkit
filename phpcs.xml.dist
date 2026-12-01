@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="AppointFlow">
-    <description>AppointFlow coding standards.</description>
+<ruleset name="SlotKit">
+    <description>SlotKit coding standards.</description>
 
     <file>.</file>
     <exclude-pattern>vendor/*</exclude-pattern>
@@ -18,7 +18,7 @@
     <rule ref="WordPress.WP.I18n">
         <properties>
             <property name="text_domain" type="array">
-                <element value="appointflow"/>
+                <element value="slotkit"/>
             </property>
         </properties>
     </rule>

@@ -2,7 +2,7 @@
 /**
  * Staff repository.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;

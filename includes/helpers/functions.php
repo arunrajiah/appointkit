@@ -2,7 +2,7 @@
 /**
  * Global helper functions.
  *
- * @package AppointFlow
+ * @package SlotKit
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -14,11 +14,11 @@ defined( 'ABSPATH' ) || exit;
  */
 function appointkit_get_booking_statuses() {
 	$statuses = array(
-		'pending'   => __( 'Pending', 'appointflow' ),
-		'confirmed' => __( 'Confirmed', 'appointflow' ),
-		'cancelled' => __( 'Cancelled', 'appointflow' ),
-		'completed' => __( 'Completed', 'appointflow' ),
-		'no_show'   => __( 'No Show', 'appointflow' ),
+		'pending'   => __( 'Pending', 'slotkit' ),
+		'confirmed' => __( 'Confirmed', 'slotkit' ),
+		'cancelled' => __( 'Cancelled', 'slotkit' ),
+		'completed' => __( 'Completed', 'slotkit' ),
+		'no_show'   => __( 'No Show', 'slotkit' ),
 	);
 
 	return apply_filters( 'appointkit_booking_statuses', $statuses );
@@ -31,10 +31,10 @@ function appointkit_get_booking_statuses() {
  */
 function appointkit_get_payment_statuses() {
 	return array(
-		'unpaid'   => __( 'Unpaid', 'appointflow' ),
-		'paid'     => __( 'Paid', 'appointflow' ),
-		'refunded' => __( 'Refunded', 'appointflow' ),
-		'failed'   => __( 'Failed', 'appointflow' ),
+		'unpaid'   => __( 'Unpaid', 'slotkit' ),
+		'paid'     => __( 'Paid', 'slotkit' ),
+		'refunded' => __( 'Refunded', 'slotkit' ),
+		'failed'   => __( 'Failed', 'slotkit' ),
 	);
 }
 
@@ -59,19 +59,19 @@ function appointkit_format_duration( $minutes ) {
 	$minutes = (int) $minutes;
 	if ( $minutes < 60 ) {
 		/* translators: %d: number of minutes */
-		return sprintf( _n( '%d minute', '%d minutes', $minutes, 'appointflow' ), $minutes );
+		return sprintf( _n( '%d minute', '%d minutes', $minutes, 'slotkit' ), $minutes );
 	}
 	$hours      = floor( $minutes / 60 );
 	$remainder  = $minutes % 60;
 	/* translators: %d: number of hours */
-	$hour_str   = sprintf( _n( '%d hour', '%d hours', $hours, 'appointflow' ), $hours );
+	$hour_str   = sprintf( _n( '%d hour', '%d hours', $hours, 'slotkit' ), $hours );
 	if ( 0 === $remainder ) {
 		return $hour_str;
 	}
 	/* translators: %d: number of minutes */
-	$minute_str = sprintf( _n( '%d minute', '%d minutes', $remainder, 'appointflow' ), $remainder );
+	$minute_str = sprintf( _n( '%d minute', '%d minutes', $remainder, 'slotkit' ), $remainder );
 	/* translators: 1: hours, 2: minutes */
-	return sprintf( __( '%1$s %2$s', 'appointflow' ), $hour_str, $minute_str );
+	return sprintf( __( '%1$s %2$s', 'slotkit' ), $hour_str, $minute_str );
 }
 
 /**
