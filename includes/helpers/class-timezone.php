@@ -2,7 +2,7 @@
 /**
  * Timezone conversion utilities.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

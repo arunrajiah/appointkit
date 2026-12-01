@@ -2,7 +2,7 @@
 /**
  * Fired during plugin activation.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

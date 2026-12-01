@@ -2,7 +2,7 @@
 /**
  * Availability rules repository.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

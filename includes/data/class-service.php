@@ -2,7 +2,7 @@
 /**
  * Service data model.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

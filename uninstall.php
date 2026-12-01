@@ -2,7 +2,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 // Only run during an actual uninstall.

@@ -2,7 +2,7 @@
 /**
  * Availability calculator — core scheduling logic.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -2,7 +2,7 @@
 /**
  * Seed wp-env with the minimum content needed by the Playwright booking flow.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 global $wpdb;

@@ -5,7 +5,7 @@ flag them; the review team can read this file to understand why we keep them.
 
 ## `direct_db_query` in repositories
 
-AppointKit stores booking data in five custom tables:
+AppointFlow stores booking data in five custom tables:
 
 - `wp_appointkit_services`
 - `wp_appointkit_staff`

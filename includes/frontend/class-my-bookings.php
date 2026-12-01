@@ -2,7 +2,7 @@
 /**
  * Customer "My Bookings" page handler.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -34,7 +34,7 @@ class AppointKit_My_Bookings {
 		}
 
 		if ( ! isset( $_POST['appointkit_cancel_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['appointkit_cancel_nonce'] ) ), 'appointkit_cancel_booking' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointkit' ) );
+			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
 		}
 
 		$booking_id = absint( $_POST['appointkit_cancel_booking_id'] );

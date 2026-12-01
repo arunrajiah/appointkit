@@ -1,7 +1,7 @@
 {
     "name": "appointkit",
     "version": "0.1.0",
-    "description": "AppointKit – Appointment Booking & Scheduling",
+    "description": "AppointFlow – Appointment Booking & Scheduling",
     "private": true,
     "scripts": {
         "build": "wp-scripts build",

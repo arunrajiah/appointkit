@@ -1,5 +1,5 @@
 /**
- * AppointKit timezone helpers.
+ * AppointFlow timezone helpers.
  *
  * Slots arrive from the REST API with both a UTC timestamp and a site-timezone
  * display string. These helpers re-render them in the visitor's own timezone so
@@ -7,7 +7,7 @@
  *
  * Exposed as window.AppointKitTZ so frontend.js can use it without a bundler.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 ( function ( window ) {

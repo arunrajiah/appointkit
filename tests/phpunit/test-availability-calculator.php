@@ -2,7 +2,7 @@
 /**
  * Tests for AppointKit_Availability_Calculator.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 /**

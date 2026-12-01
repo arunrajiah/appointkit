@@ -2,7 +2,7 @@
 /**
  * Bookings repository.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

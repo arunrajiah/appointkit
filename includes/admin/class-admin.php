@@ -2,7 +2,7 @@
 /**
  * Admin controller — registers menus and enqueues admin assets.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,7 +20,7 @@ class AppointKit_Admin {
 	}
 
 	/**
-	 * Run any pending create/update/delete for the current AppointKit screen.
+	 * Run any pending create/update/delete for the current AppointFlow screen.
 	 *
 	 * This is hooked on admin_init, which fires before the admin header is sent.
 	 * Doing the work here (rather than inside a page's render()) is what lets the
@@ -54,8 +54,8 @@ class AppointKit_Admin {
 	 */
 	public function add_admin_menus() {
 		add_menu_page(
-			__( 'AppointKit', 'appointkit' ),
-			__( 'AppointKit', 'appointkit' ),
+			__( 'AppointFlow', 'appointflow' ),
+			__( 'AppointFlow', 'appointflow' ),
 			'manage_options',
 			'appointkit',
 			array( new AppointKit_Bookings_Page(), 'render' ),
@@ -65,8 +65,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Bookings', 'appointkit' ),
-			__( 'Bookings', 'appointkit' ),
+			__( 'Bookings', 'appointflow' ),
+			__( 'Bookings', 'appointflow' ),
 			'manage_options',
 			'appointkit',
 			array( new AppointKit_Bookings_Page(), 'render' )
@@ -74,8 +74,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Calendar', 'appointkit' ),
-			__( 'Calendar', 'appointkit' ),
+			__( 'Calendar', 'appointflow' ),
+			__( 'Calendar', 'appointflow' ),
 			'manage_options',
 			'appointkit-calendar',
 			array( new AppointKit_Calendar_View(), 'render' )
@@ -83,8 +83,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Services', 'appointkit' ),
-			__( 'Services', 'appointkit' ),
+			__( 'Services', 'appointflow' ),
+			__( 'Services', 'appointflow' ),
 			'manage_options',
 			'appointkit-services',
 			array( new AppointKit_Services_Page(), 'render' )
@@ -92,8 +92,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Staff', 'appointkit' ),
-			__( 'Staff', 'appointkit' ),
+			__( 'Staff', 'appointflow' ),
+			__( 'Staff', 'appointflow' ),
 			'manage_options',
 			'appointkit-staff',
 			array( new AppointKit_Staff_Page(), 'render' )
@@ -101,8 +101,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Availability', 'appointkit' ),
-			__( 'Availability', 'appointkit' ),
+			__( 'Availability', 'appointflow' ),
+			__( 'Availability', 'appointflow' ),
 			'manage_options',
 			'appointkit-availability',
 			array( new AppointKit_Availability_Page(), 'render' )
@@ -110,8 +110,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Settings', 'appointkit' ),
-			__( 'Settings', 'appointkit' ),
+			__( 'Settings', 'appointflow' ),
+			__( 'Settings', 'appointflow' ),
 			'manage_options',
 			'appointkit-settings',
 			array( new AppointKit_Settings_Page(), 'render' )
@@ -119,7 +119,7 @@ class AppointKit_Admin {
 	}
 
 	/**
-	 * Enqueue admin stylesheets on AppointKit pages only.
+	 * Enqueue admin stylesheets on AppointFlow pages only.
 	 *
 	 * @param string $hook Current admin page hook.
 	 */
@@ -136,7 +136,7 @@ class AppointKit_Admin {
 	}
 
 	/**
-	 * Enqueue admin scripts on AppointKit pages only.
+	 * Enqueue admin scripts on AppointFlow pages only.
 	 *
 	 * @param string $hook Current admin page hook.
 	 */
@@ -158,14 +158,14 @@ class AppointKit_Admin {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'appointkit_admin' ),
 				'i18n'    => array(
-					'confirmDelete' => __( 'Are you sure you want to delete this?', 'appointkit' ),
+					'confirmDelete' => __( 'Are you sure you want to delete this?', 'appointflow' ),
 				),
 			)
 		);
 	}
 
 	/**
-	 * Check if the current page is an AppointKit admin page.
+	 * Check if the current page is an AppointFlow admin page.
 	 *
 	 * @param string $hook Admin page hook.
 	 * @return bool

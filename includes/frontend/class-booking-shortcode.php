@@ -2,7 +2,7 @@
 /**
  * Booking form shortcode: [appointkit_form].
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

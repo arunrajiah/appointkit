@@ -2,7 +2,7 @@
 /**
  * Slot generator — thin wrapper around the availability calculator.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

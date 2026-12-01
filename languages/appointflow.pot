@@ -2,7 +2,7 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: AppointKit – Appointment Booking & Scheduling 1.0.0\n"
+"Project-Id-Version: AppointFlow – Appointment Booking & Scheduling 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/appointkit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -12,36 +12,36 @@ msgstr ""
 "POT-Creation-Date: 2026-09-04T10:29:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
-"X-Domain: appointkit\n"
+"X-Domain: appointflow\n"
 
 #. Plugin Name of the plugin
-#: appointkit.php
-msgid "AppointKit – Appointment Booking & Scheduling"
+#: appointflow.php
+msgid "AppointFlow – Appointment Booking & Scheduling"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: appointkit.php
+#: appointflow.php
 msgid "https://hub.arunrajiah.com/appointkit"
 msgstr ""
 
 #. Description of the plugin
-#: appointkit.php
+#: appointflow.php
 msgid "Complete appointment booking and scheduling system for WordPress. Unlimited services, staff, and bookings. Stripe payments, Google Calendar sync, email notifications."
 msgstr ""
 
 #. Author of the plugin
-#: appointkit.php
+#: appointflow.php
 msgid "Arun Rajiah"
 msgstr ""
 
 #. Author URI of the plugin
-#: appointkit.php
+#: appointflow.php
 msgid "https://arunrajiah.com"
 msgstr ""
 
 #: includes/admin/class-admin.php:57
 #: includes/admin/class-admin.php:58
-msgid "AppointKit"
+msgid "AppointFlow"
 msgstr ""
 
 #: includes/admin/class-admin.php:68
@@ -187,7 +187,7 @@ msgid "This booking cannot be cancelled."
 msgstr ""
 
 #: includes/frontend/class-booking-block.php:26
-msgid "AppointKit Booking Form"
+msgid "AppointFlow Booking Form"
 msgstr ""
 
 #: includes/frontend/class-booking-block.php:27
@@ -344,7 +344,7 @@ msgstr ""
 #. translators: 1: booking ID, 2: service ID
 #: includes/payments/class-stripe-gateway.php:46
 #, php-format
-msgid "AppointKit Booking #%1$d (Service #%2$d)"
+msgid "AppointFlow Booking #%1$d (Service #%2$d)"
 msgstr ""
 
 #: includes/payments/class-stripe-gateway.php:74
@@ -371,7 +371,7 @@ msgstr ""
 msgid "Availability saved."
 msgstr ""
 
-#. translators: %s: link to the AppointKit staff page
+#. translators: %s: link to the AppointFlow staff page
 #: templates/admin/availability.php:37
 #, php-format
 msgid "Add a staff member in %s before setting availability."
@@ -726,7 +726,7 @@ msgid "%1$d min before, %2$d min after"
 msgstr ""
 
 #: templates/admin/settings.php:15
-msgid "AppointKit Settings"
+msgid "AppointFlow Settings"
 msgstr ""
 
 #: templates/admin/settings.php:19
@@ -875,7 +875,7 @@ msgid "Data removal"
 msgstr ""
 
 #: templates/admin/settings.php:238
-msgid "Delete all AppointKit data when the plugin is deleted"
+msgid "Delete all AppointFlow data when the plugin is deleted"
 msgstr ""
 
 #: templates/admin/settings.php:240
@@ -942,7 +942,7 @@ msgid "Save Staff Member"
 msgstr ""
 
 #: templates/admin/staff-form.php:116
-msgid "Connecting a calendar lets AppointKit read busy times so this staff member is never double-booked."
+msgid "Connecting a calendar lets AppointFlow read busy times so this staff member is never double-booked."
 msgstr ""
 
 #: templates/admin/staff-form.php:121
@@ -953,7 +953,7 @@ msgstr ""
 msgid "Connect Google Calendar"
 msgstr ""
 
-#. translators: %s: link to the AppointKit settings page
+#. translators: %s: link to the AppointFlow settings page
 #: templates/admin/staff-form.php:135
 #, php-format
 msgid "Add a Google client ID in %s first."

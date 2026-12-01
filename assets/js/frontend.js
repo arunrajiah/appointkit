@@ -1,5 +1,5 @@
 /**
- * AppointKit booking form.
+ * AppointFlow booking form.
  *
  * Drives the six-step wizard rendered by templates/frontend/booking-form.php:
  * service, staff, date, time, details, confirm. All data comes from the
@@ -8,7 +8,7 @@
  * Text from the API (service names, staff names) is inserted with textContent
  * rather than innerHTML so a malicious service name cannot inject markup.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 ( function ( window, document ) {

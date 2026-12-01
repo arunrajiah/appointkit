@@ -4,7 +4,7 @@
  *
  * Variables available: $bookings (AppointKit_Booking[]), $total (int), $args (array), $statuses (array).
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -21,10 +21,10 @@ $appointkit_pages      = (int) ceil( $total / $appointkit_per_page );
 $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 ?>
 <div class="wrap appointkit-admin">
-	<h1><?php esc_html_e( 'Bookings', 'appointkit' ); ?></h1>
+	<h1><?php esc_html_e( 'Bookings', 'appointflow' ); ?></h1>
 
 	<?php if ( $appointkit_cancelled ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Booking cancelled.', 'appointkit' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Booking cancelled.', 'appointflow' ); ?></p></div>
 	<?php endif; ?>
 	<?php if ( $appointkit_error ) : ?>
 		<div class="notice notice-error"><p><?php echo esc_html( $appointkit_error ); ?></p></div>
@@ -35,9 +35,9 @@ $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_f
 
 		<div class="tablenav top">
 			<div class="alignleft actions">
-				<label for="appointkit-filter-status" class="screen-reader-text"><?php esc_html_e( 'Filter by status', 'appointkit' ); ?></label>
+				<label for="appointkit-filter-status" class="screen-reader-text"><?php esc_html_e( 'Filter by status', 'appointflow' ); ?></label>
 				<select name="status" id="appointkit-filter-status">
-					<option value=""><?php esc_html_e( 'All statuses', 'appointkit' ); ?></option>
+					<option value=""><?php esc_html_e( 'All statuses', 'appointflow' ); ?></option>
 					<?php foreach ( $statuses as $appointkit_key => $appointkit_label ) : ?>
 						<option value="<?php echo esc_attr( $appointkit_key ); ?>" <?php selected( $args['status'], $appointkit_key ); ?>>
 							<?php echo esc_html( $appointkit_label ); ?>
@@ -45,9 +45,9 @@ $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_f
 					<?php endforeach; ?>
 				</select>
 
-				<label for="appointkit-filter-service" class="screen-reader-text"><?php esc_html_e( 'Filter by service', 'appointkit' ); ?></label>
+				<label for="appointkit-filter-service" class="screen-reader-text"><?php esc_html_e( 'Filter by service', 'appointflow' ); ?></label>
 				<select name="service_id" id="appointkit-filter-service">
-					<option value="0"><?php esc_html_e( 'All services', 'appointkit' ); ?></option>
+					<option value="0"><?php esc_html_e( 'All services', 'appointflow' ); ?></option>
 					<?php foreach ( $appointkit_services as $appointkit_service_option ) : ?>
 						<option value="<?php echo absint( $appointkit_service_option->id ); ?>" <?php selected( (int) $args['service_id'], (int) $appointkit_service_option->id ); ?>>
 							<?php echo esc_html( $appointkit_service_option->name ); ?>
@@ -55,9 +55,9 @@ $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_f
 					<?php endforeach; ?>
 				</select>
 
-				<label for="appointkit-filter-staff" class="screen-reader-text"><?php esc_html_e( 'Filter by staff', 'appointkit' ); ?></label>
+				<label for="appointkit-filter-staff" class="screen-reader-text"><?php esc_html_e( 'Filter by staff', 'appointflow' ); ?></label>
 				<select name="staff_id" id="appointkit-filter-staff">
-					<option value="0"><?php esc_html_e( 'All staff', 'appointkit' ); ?></option>
+					<option value="0"><?php esc_html_e( 'All staff', 'appointflow' ); ?></option>
 					<?php foreach ( $appointkit_staff_list as $appointkit_staff_option ) : ?>
 						<option value="<?php echo absint( $appointkit_staff_option->id ); ?>" <?php selected( (int) $args['staff_id'], (int) $appointkit_staff_option->id ); ?>>
 							<?php echo esc_html( $appointkit_staff_option->name ); ?>
@@ -65,11 +65,11 @@ $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_f
 					<?php endforeach; ?>
 				</select>
 
-				<label for="appointkit-search" class="screen-reader-text"><?php esc_html_e( 'Search bookings', 'appointkit' ); ?></label>
+				<label for="appointkit-search" class="screen-reader-text"><?php esc_html_e( 'Search bookings', 'appointflow' ); ?></label>
 				<input type="search" id="appointkit-search" name="s" value="<?php echo esc_attr( $args['search'] ); ?>"
-					placeholder="<?php esc_attr_e( 'Name or email', 'appointkit' ); ?>">
+					placeholder="<?php esc_attr_e( 'Name or email', 'appointflow' ); ?>">
 
-				<button type="submit" class="button"><?php esc_html_e( 'Filter', 'appointkit' ); ?></button>
+				<button type="submit" class="button"><?php esc_html_e( 'Filter', 'appointflow' ); ?></button>
 			</div>
 
 			<div class="tablenav-pages">
@@ -77,7 +77,7 @@ $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_f
 					<?php
 					printf(
 						/* translators: %s: number of bookings */
-						esc_html( _n( '%s booking', '%s bookings', (int) $total, 'appointkit' ) ),
+						esc_html( _n( '%s booking', '%s bookings', (int) $total, 'appointflow' ) ),
 						esc_html( number_format_i18n( $total ) )
 					);
 					?>
@@ -89,18 +89,18 @@ $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_f
 	<table class="wp-list-table widefat fixed striped table-view-list">
 		<thead>
 			<tr>
-				<th scope="col" class="column-primary"><?php esc_html_e( 'Customer', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Service', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Staff', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'When', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Status', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Payment', 'appointkit' ); ?></th>
+				<th scope="col" class="column-primary"><?php esc_html_e( 'Customer', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Service', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Staff', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'When', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Status', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Payment', 'appointflow' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
 		<?php if ( empty( $bookings ) ) : ?>
 			<tr class="no-items">
-				<td class="colspanchange" colspan="6"><?php esc_html_e( 'No bookings found.', 'appointkit' ); ?></td>
+				<td class="colspanchange" colspan="6"><?php esc_html_e( 'No bookings found.', 'appointflow' ); ?></td>
 			</tr>
 		<?php else : ?>
 			<?php
@@ -124,12 +124,12 @@ $appointkit_datefmt    = get_option( 'date_format' ) . ' ' . get_option( 'time_f
 						<br><span class="description"><?php echo esc_html( $appointkit_booking->customer_email ); ?></span>
 						<div class="row-actions">
 							<span class="view">
-								<a href="<?php echo esc_url( $appointkit_view_url ); ?>"><?php esc_html_e( 'View', 'appointkit' ); ?></a>
+								<a href="<?php echo esc_url( $appointkit_view_url ); ?>"><?php esc_html_e( 'View', 'appointflow' ); ?></a>
 							</span>
 							<?php if ( 'cancelled' !== $appointkit_booking->status ) : ?>
 								| <span class="trash">
 									<a href="<?php echo esc_url( $appointkit_cancel_url ); ?>" class="appointkit-confirm submitdelete">
-										<?php esc_html_e( 'Cancel', 'appointkit' ); ?>
+										<?php esc_html_e( 'Cancel', 'appointflow' ); ?>
 									</a>
 								</span>
 							<?php endif; ?>

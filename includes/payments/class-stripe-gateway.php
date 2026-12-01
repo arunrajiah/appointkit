@@ -2,7 +2,7 @@
 /**
  * Stripe payment gateway (one-off charges via Stripe Elements JS + PaymentIntents API).
  *
- * @package AppointKit
+ * @package AppointFlow
  *
  * No Stripe PHP SDK is bundled — the charge is created server-side via wp_remote_post()
  * to the Stripe API. This keeps vendor/ clean and avoids GPL-incompatibility concerns.
@@ -28,7 +28,7 @@ class AppointKit_Stripe_Gateway {
 	public function charge( $amount_cents, $payment_method_id, AppointKit_Booking $booking ) {
 		$secret_key = appointkit_get_stripe_sk();
 		if ( empty( $secret_key ) ) {
-			return new WP_Error( 'stripe_not_configured', __( 'Payment is not configured. Please contact the site administrator.', 'appointkit' ) );
+			return new WP_Error( 'stripe_not_configured', __( 'Payment is not configured. Please contact the site administrator.', 'appointflow' ) );
 		}
 
 		// Create PaymentIntent.
@@ -43,7 +43,7 @@ class AppointKit_Stripe_Gateway {
 				'return_url'           => home_url( '/appointkit/booking-complete' ),
 				'description'          => sprintf(
 					/* translators: 1: booking ID, 2: service ID */
-					__( 'AppointKit Booking #%1$d (Service #%2$d)', 'appointkit' ),
+					__( 'AppointFlow Booking #%1$d (Service #%2$d)', 'appointflow' ),
 					$booking->id,
 					$booking->service_id
 				),
@@ -71,7 +71,7 @@ class AppointKit_Stripe_Gateway {
 			return new AppointKit_Payment_Result( $pi_id, 'requires_action', $redirect );
 		}
 
-		return new WP_Error( 'payment_failed', __( 'Payment could not be processed. Please try again.', 'appointkit' ) );
+		return new WP_Error( 'payment_failed', __( 'Payment could not be processed. Please try again.', 'appointflow' ) );
 	}
 
 	/**
@@ -83,7 +83,7 @@ class AppointKit_Stripe_Gateway {
 	public function confirm( $payment_intent_id ) {
 		$secret_key = appointkit_get_stripe_sk();
 		if ( empty( $secret_key ) ) {
-			return new WP_Error( 'stripe_not_configured', __( 'Payment is not configured.', 'appointkit' ) );
+			return new WP_Error( 'stripe_not_configured', __( 'Payment is not configured.', 'appointflow' ) );
 		}
 
 		$response = $this->api_post(
@@ -100,7 +100,7 @@ class AppointKit_Stripe_Gateway {
 			return new AppointKit_Payment_Result( sanitize_text_field( $response['id'] ), 'succeeded' );
 		}
 
-		return new WP_Error( 'payment_failed', __( 'Payment confirmation failed.', 'appointkit' ) );
+		return new WP_Error( 'payment_failed', __( 'Payment confirmation failed.', 'appointflow' ) );
 	}
 
 	/**
@@ -132,11 +132,11 @@ class AppointKit_Stripe_Gateway {
 		$body = json_decode( wp_remote_retrieve_body( $response ), true );
 
 		if ( ! is_array( $body ) ) {
-			return new WP_Error( 'stripe_parse_error', __( 'Unexpected response from payment gateway.', 'appointkit' ) );
+			return new WP_Error( 'stripe_parse_error', __( 'Unexpected response from payment gateway.', 'appointflow' ) );
 		}
 
 		if ( $code >= 400 ) {
-			$message = $body['error']['message'] ?? __( 'An error occurred with the payment gateway.', 'appointkit' );
+			$message = $body['error']['message'] ?? __( 'An error occurred with the payment gateway.', 'appointflow' );
 			return new WP_Error( 'stripe_error', wp_kses_post( $message ) );
 		}
 

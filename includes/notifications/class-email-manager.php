@@ -2,13 +2,13 @@
 /**
  * Email manager — dispatches all notification emails.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Central coordinator for all AppointKit transactional emails.
+ * Central coordinator for all AppointFlow transactional emails.
  */
 class AppointKit_Email_Manager {
 

@@ -2,7 +2,7 @@
 /**
  * Abstract base model class.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

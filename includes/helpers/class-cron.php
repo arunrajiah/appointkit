@@ -2,7 +2,7 @@
 /**
  * WP-Cron job handlers.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

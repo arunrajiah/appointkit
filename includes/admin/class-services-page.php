@@ -2,7 +2,7 @@
 /**
  * Services admin page.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,7 +30,7 @@ class AppointKit_Services_Page {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointkit' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointflow' ) );
 		}
 
 		$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : 'list';
@@ -61,7 +61,7 @@ class AppointKit_Services_Page {
 			return;
 		}
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['appointkit_service_nonce'] ) ), 'appointkit_save_service' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointkit' ) );
+			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
 		}
 
 		$this->save_from_post();
@@ -93,7 +93,7 @@ class AppointKit_Services_Page {
 		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		if ( empty( $service->name ) ) {
-			self::$errors  = array( __( 'Service name is required.', 'appointkit' ) );
+			self::$errors  = array( __( 'Service name is required.', 'appointflow' ) );
 			self::$posted  = $service;
 			return;
 		}
@@ -134,7 +134,7 @@ class AppointKit_Services_Page {
 		}
 
 		if ( ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'appointkit_delete_service_' . $service_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointkit' ) );
+			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
 		}
 
 		$this->repo->delete( $service_id );

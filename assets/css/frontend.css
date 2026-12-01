@@ -1,5 +1,5 @@
 /**
- * AppointKit booking form styles.
+ * AppointFlow booking form styles.
  *
  * Scoped to .appointkit-* so the form sits inside any theme without leaking
  * styles. Colours use custom properties so themes can override them.

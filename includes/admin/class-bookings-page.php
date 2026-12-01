@@ -2,7 +2,7 @@
 /**
  * Bookings admin page.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,7 +28,7 @@ class AppointKit_Bookings_Page {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointkit' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointflow' ) );
 		}
 
 		$action = isset( $_GET['action'] ) ? sanitize_text_field( wp_unslash( $_GET['action'] ) ) : 'list';
@@ -75,7 +75,7 @@ class AppointKit_Bookings_Page {
 		$booking_id = absint( $_GET['id'] ?? 0 );
 		$booking    = $this->repo->find( $booking_id );
 		if ( ! $booking ) {
-			wp_die( esc_html__( 'Booking not found.', 'appointkit' ) );
+			wp_die( esc_html__( 'Booking not found.', 'appointflow' ) );
 		}
 		$service = ( new AppointKit_Services_Repository() )->find( $booking->service_id );
 		$staff   = ( new AppointKit_Staff_Repository() )->find( $booking->staff_id );
@@ -85,7 +85,7 @@ class AppointKit_Bookings_Page {
 	private function handle_cancel() {
 		$booking_id = absint( $_GET['id'] ?? 0 );
 		if ( ! $booking_id || ! isset( $_GET['_wpnonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'appointkit_cancel_booking_' . $booking_id ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointkit' ) );
+			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
 		}
 
 		$result = $this->creator->cancel( $booking_id );

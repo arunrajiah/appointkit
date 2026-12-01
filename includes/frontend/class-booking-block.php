@@ -1,14 +1,14 @@
 <?php
 /**
- * Gutenberg block: AppointKit Booking Form.
+ * Gutenberg block: AppointFlow Booking Form.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the AppointKit Booking Form Gutenberg block.
+ * Registers the AppointFlow Booking Form Gutenberg block.
  */
 class AppointKit_Booking_Block {
 
@@ -23,8 +23,8 @@ class AppointKit_Booking_Block {
 		register_block_type(
 			'appointkit/booking-form',
 			array(
-				'title'           => __( 'AppointKit Booking Form', 'appointkit' ),
-				'description'     => __( 'Embed an appointment booking form.', 'appointkit' ),
+				'title'           => __( 'AppointFlow Booking Form', 'appointflow' ),
+				'description'     => __( 'Embed an appointment booking form.', 'appointflow' ),
 				'category'        => 'widgets',
 				'icon'            => 'calendar-alt',
 				'supports'        => array( 'align' => array( 'wide', 'full' ) ),

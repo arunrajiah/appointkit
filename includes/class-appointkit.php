@@ -2,7 +2,7 @@
 /**
  * Core plugin class.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;

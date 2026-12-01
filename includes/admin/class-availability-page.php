@@ -2,7 +2,7 @@
 /**
  * Availability admin page.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,7 +28,7 @@ class AppointKit_Availability_Page {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointkit' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'appointflow' ) );
 		}
 
 		$staff_id = absint( $_GET['staff_id'] ?? 0 );
@@ -43,13 +43,13 @@ class AppointKit_Availability_Page {
 
 		$rules = $staff_id ? $this->repo->get_for_staff( $staff_id ) : array();
 		$days  = array(
-			0 => __( 'Sunday', 'appointkit' ),
-			1 => __( 'Monday', 'appointkit' ),
-			2 => __( 'Tuesday', 'appointkit' ),
-			3 => __( 'Wednesday', 'appointkit' ),
-			4 => __( 'Thursday', 'appointkit' ),
-			5 => __( 'Friday', 'appointkit' ),
-			6 => __( 'Saturday', 'appointkit' ),
+			0 => __( 'Sunday', 'appointflow' ),
+			1 => __( 'Monday', 'appointflow' ),
+			2 => __( 'Tuesday', 'appointflow' ),
+			3 => __( 'Wednesday', 'appointflow' ),
+			4 => __( 'Thursday', 'appointflow' ),
+			5 => __( 'Friday', 'appointflow' ),
+			6 => __( 'Saturday', 'appointflow' ),
 		);
 
 		include APPOINTKIT_PLUGIN_DIR . 'templates/admin/availability.php';
@@ -63,7 +63,7 @@ class AppointKit_Availability_Page {
 			return;
 		}
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['appointkit_availability_nonce'] ) ), 'appointkit_save_availability' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'appointkit' ) );
+			wp_die( esc_html__( 'Security check failed.', 'appointflow' ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified immediately above.

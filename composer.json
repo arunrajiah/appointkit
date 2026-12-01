@@ -1,6 +1,6 @@
 {
     "name": "arunrajiah/appointkit",
-    "description": "AppointKit – Appointment Booking & Scheduling for WordPress",
+    "description": "AppointFlow – Appointment Booking & Scheduling for WordPress",
     "type": "wordpress-plugin",
     "license": "GPL-2.0-or-later",
     "require": {

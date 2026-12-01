@@ -4,14 +4,14 @@
  *
  * Variables available: $bookings (array of AppointKit_Booking), $customer_email.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 defined( 'ABSPATH' ) || exit;
 
 $cutoff_hours = (int) get_option( 'appointkit_cancel_cutoff_hours', 24 );
 $now          = new DateTime( 'now', new DateTimeZone( 'UTC' ) );
-$cancelled_msg = isset( $_GET['cancelled'] ) ? __( 'Your booking has been cancelled.', 'appointkit' ) : '';
+$cancelled_msg = isset( $_GET['cancelled'] ) ? __( 'Your booking has been cancelled.', 'appointflow' ) : '';
 $cancel_error  = isset( $_GET['cancel_error'] ) ? sanitize_text_field( wp_unslash( $_GET['cancel_error'] ) ) : '';
 ?>
 <div class="appointkit-my-bookings">
@@ -22,24 +22,24 @@ $cancel_error  = isset( $_GET['cancel_error'] ) ? sanitize_text_field( wp_unslas
 		<div class="appointkit-notice appointkit-notice--error"><?php
 			printf(
 				/* translators: %d: hours before appointment */
-				esc_html( _n( 'Bookings can only be cancelled more than %d hour in advance.', 'Bookings can only be cancelled more than %d hours in advance.', $cutoff_hours, 'appointkit' ) ),
+				esc_html( _n( 'Bookings can only be cancelled more than %d hour in advance.', 'Bookings can only be cancelled more than %d hours in advance.', $cutoff_hours, 'appointflow' ) ),
 				absint( $cutoff_hours )
 			);
 		?></div>
 	<?php elseif ( $cancel_error ) : ?>
-		<div class="appointkit-notice appointkit-notice--error"><?php esc_html_e( 'There was an error cancelling your booking.', 'appointkit' ); ?></div>
+		<div class="appointkit-notice appointkit-notice--error"><?php esc_html_e( 'There was an error cancelling your booking.', 'appointflow' ); ?></div>
 	<?php endif; ?>
 
 	<?php if ( empty( $bookings ) ) : ?>
-		<p><?php esc_html_e( 'You have no bookings yet.', 'appointkit' ); ?></p>
+		<p><?php esc_html_e( 'You have no bookings yet.', 'appointflow' ); ?></p>
 	<?php else : ?>
 	<table class="appointkit-bookings-table">
 		<thead>
 			<tr>
-				<th scope="col"><?php esc_html_e( 'Date & Time', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Service', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Status', 'appointkit' ); ?></th>
-				<th scope="col"><?php esc_html_e( 'Actions', 'appointkit' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Date & Time', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Service', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Status', 'appointflow' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Actions', 'appointflow' ); ?></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -52,7 +52,7 @@ $cancel_error  = isset( $_GET['cancel_error'] ) ? sanitize_text_field( wp_unslas
 		?>
 			<tr>
 				<td><?php echo esc_html( $start_display ); ?></td>
-				<td><?php echo $service ? esc_html( $service->name ) : esc_html__( '—', 'appointkit' ); ?></td>
+				<td><?php echo $service ? esc_html( $service->name ) : esc_html__( '—', 'appointflow' ); ?></td>
 				<td><?php
 					$statuses = appointkit_get_booking_statuses();
 					echo esc_html( $statuses[ $booking->status ] ?? $booking->status );
@@ -63,12 +63,12 @@ $cancel_error  = isset( $_GET['cancel_error'] ) ? sanitize_text_field( wp_unslas
 						<?php wp_nonce_field( 'appointkit_cancel_booking', 'appointkit_cancel_nonce' ); ?>
 						<input type="hidden" name="appointkit_cancel_booking_id" value="<?php echo absint( $booking->id ); ?>">
 						<input type="hidden" name="appointkit_cancel_email" value="<?php echo esc_attr( $customer_email ); ?>">
-						<button type="submit" class="appointkit-btn appointkit-btn--danger" onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to cancel this booking?', 'appointkit' ); ?>')">
-							<?php esc_html_e( 'Cancel', 'appointkit' ); ?>
+						<button type="submit" class="appointkit-btn appointkit-btn--danger" onclick="return confirm('<?php esc_attr_e( 'Are you sure you want to cancel this booking?', 'appointflow' ); ?>')">
+							<?php esc_html_e( 'Cancel', 'appointflow' ); ?>
 						</button>
 					</form>
 				<?php else : ?>
-					<?php esc_html_e( '—', 'appointkit' ); ?>
+					<?php esc_html_e( '—', 'appointflow' ); ?>
 				<?php endif; ?>
 				</td>
 			</tr>

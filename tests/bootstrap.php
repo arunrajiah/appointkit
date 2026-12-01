@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap file.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 $_tests_dir = getenv( 'WP_TESTS_DIR' );
@@ -23,7 +23,7 @@ require_once "{$_tests_dir}/includes/functions.php";
  * Manually load the plugin being tested.
  */
 function _manually_load_plugin() {
-	require dirname( __DIR__ ) . '/appointkit.php';
+	require dirname( __DIR__ ) . '/appointflow.php';
 }
 tests_add_filter( 'muplugins_loaded', '_manually_load_plugin' );
 

@@ -2,7 +2,7 @@
 /**
  * Tests for AppointKit_Conflict_Checker.
  *
- * @package AppointKit
+ * @package AppointFlow
  */
 
 class Test_Conflict_Checker extends WP_UnitTestCase {

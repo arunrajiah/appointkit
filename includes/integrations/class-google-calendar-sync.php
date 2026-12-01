@@ -2,7 +2,7 @@
 /**
  * Google Calendar 1-way sync (read busy times).
  *
- * @package AppointKit
+ * @package AppointFlow
  *
  * Free tier: reads busy events from staff's Google Calendar to avoid double-bookings.
  * No write-back to Google in the Free plugin.
