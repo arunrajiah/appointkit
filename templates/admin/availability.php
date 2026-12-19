@@ -5,7 +5,7 @@
  * Variables available: $staff (AppointKit_Staff|null), $staff_id (int), $all_staff (AppointKit_Staff[]),
  * $rules (AppointKit_Availability_Rule[]), $days (array of weekday index => label).
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -22,10 +22,10 @@ foreach ( $rules as $appointkit_rule ) {
 }
 ?>
 <div class="wrap appointkit-admin">
-	<h1><?php esc_html_e( 'Availability', 'slotkit' ); ?></h1>
+	<h1><?php esc_html_e( 'Availability', 'arunhub-booking' ); ?></h1>
 
 	<?php if ( $appointkit_saved ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Availability saved.', 'slotkit' ); ?></p></div>
+		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Availability saved.', 'arunhub-booking' ); ?></p></div>
 	<?php endif; ?>
 
 	<?php if ( empty( $all_staff ) ) : ?>
@@ -33,9 +33,9 @@ foreach ( $rules as $appointkit_rule ) {
 			<p>
 				<?php
 				printf(
-					/* translators: %s: link to the SlotKit staff page */
-					esc_html__( 'Add a staff member in %s before setting availability.', 'slotkit' ),
-					'<a href="' . esc_url( admin_url( 'admin.php?page=appointkit-staff' ) ) . '">' . esc_html__( 'Staff', 'slotkit' ) . '</a>'
+					/* translators: %s: link to the ArunHub Booking staff page */
+					esc_html__( 'Add a staff member in %s before setting availability.', 'arunhub-booking' ),
+					'<a href="' . esc_url( admin_url( 'admin.php?page=appointkit-staff' ) ) . '">' . esc_html__( 'Staff', 'arunhub-booking' ) . '</a>'
 				);
 				?>
 			</p>
@@ -44,7 +44,7 @@ foreach ( $rules as $appointkit_rule ) {
 
 		<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="appointkit-staff-switcher">
 			<input type="hidden" name="page" value="appointkit-availability">
-			<label for="appointkit-staff-select"><?php esc_html_e( 'Staff member', 'slotkit' ); ?></label>
+			<label for="appointkit-staff-select"><?php esc_html_e( 'Staff member', 'arunhub-booking' ); ?></label>
 			<select name="staff_id" id="appointkit-staff-select" onchange="this.form.submit();">
 				<?php foreach ( $all_staff as $appointkit_member ) : ?>
 					<option value="<?php echo absint( $appointkit_member->id ); ?>" <?php selected( (int) $staff_id, (int) $appointkit_member->id ); ?>>
@@ -52,7 +52,7 @@ foreach ( $rules as $appointkit_rule ) {
 					</option>
 				<?php endforeach; ?>
 			</select>
-			<noscript><button type="submit" class="button"><?php esc_html_e( 'Switch', 'slotkit' ); ?></button></noscript>
+			<noscript><button type="submit" class="button"><?php esc_html_e( 'Switch', 'arunhub-booking' ); ?></button></noscript>
 		</form>
 
 		<form method="post" action="">
@@ -64,10 +64,10 @@ foreach ( $rules as $appointkit_rule ) {
 					$staff
 						? sprintf(
 							/* translators: %s: staff member timezone */
-							__( 'Working hours are entered in this staff member’s timezone (%s).', 'slotkit' ),
+							__( 'Working hours are entered in this staff member’s timezone (%s).', 'arunhub-booking' ),
 							$staff->timezone
 						)
-						: __( 'Working hours are entered in the staff member’s timezone.', 'slotkit' )
+						: __( 'Working hours are entered in the staff member’s timezone.', 'arunhub-booking' )
 				);
 				?>
 			</p>
@@ -75,10 +75,10 @@ foreach ( $rules as $appointkit_rule ) {
 			<table class="wp-list-table widefat fixed striped appointkit-availability-grid">
 				<thead>
 					<tr>
-						<th scope="col"><?php esc_html_e( 'Day', 'slotkit' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Working', 'slotkit' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'Start', 'slotkit' ); ?></th>
-						<th scope="col"><?php esc_html_e( 'End', 'slotkit' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Day', 'arunhub-booking' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Working', 'arunhub-booking' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Start', 'arunhub-booking' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'End', 'arunhub-booking' ); ?></th>
 					</tr>
 				</thead>
 				<tbody>
@@ -100,7 +100,7 @@ foreach ( $rules as $appointkit_rule ) {
 									<?php
 									printf(
 										/* translators: %s: weekday name */
-										esc_html__( 'Working on %s', 'slotkit' ),
+										esc_html__( 'Working on %s', 'arunhub-booking' ),
 										esc_html( $appointkit_day_label )
 									);
 									?>
@@ -111,20 +111,20 @@ foreach ( $rules as $appointkit_rule ) {
 							<input type="time"
 								name="weekday[<?php echo absint( $appointkit_day_index ); ?>][start_time]"
 								value="<?php echo esc_attr( $appointkit_start ); ?>"
-								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: weekday name */ __( 'Start time on %s', 'slotkit' ), $appointkit_day_label ) ); ?>">
+								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: weekday name */ __( 'Start time on %s', 'arunhub-booking' ), $appointkit_day_label ) ); ?>">
 						</td>
 						<td>
 							<input type="time"
 								name="weekday[<?php echo absint( $appointkit_day_index ); ?>][end_time]"
 								value="<?php echo esc_attr( $appointkit_end ); ?>"
-								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: weekday name */ __( 'End time on %s', 'slotkit' ), $appointkit_day_label ) ); ?>">
+								aria-label="<?php echo esc_attr( sprintf( /* translators: %s: weekday name */ __( 'End time on %s', 'arunhub-booking' ), $appointkit_day_label ) ); ?>">
 						</td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
 			</table>
 
-			<?php submit_button( __( 'Save Availability', 'slotkit' ) ); ?>
+			<?php submit_button( __( 'Save Availability', 'arunhub-booking' ) ); ?>
 		</form>
 	<?php endif; ?>
 </div>

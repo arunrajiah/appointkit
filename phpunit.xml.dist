@@ -9,7 +9,7 @@
          convertWarningsToExceptions="true"
 >
     <testsuites>
-        <testsuite name="SlotKit Test Suite">
+        <testsuite name="ArunHub Booking Test Suite">
             <directory suffix=".php">./tests/phpunit</directory>
         </testsuite>
     </testsuites>

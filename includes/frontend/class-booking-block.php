@@ -1,14 +1,14 @@
 <?php
 /**
- * Gutenberg block: SlotKit Booking Form.
+ * Gutenberg block: ArunHub Booking Booking Form.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Registers the SlotKit Booking Form Gutenberg block.
+ * Registers the ArunHub Booking Booking Form Gutenberg block.
  */
 class AppointKit_Booking_Block {
 
@@ -23,8 +23,8 @@ class AppointKit_Booking_Block {
 		register_block_type(
 			'appointkit/booking-form',
 			array(
-				'title'           => __( 'SlotKit Booking Form', 'slotkit' ),
-				'description'     => __( 'Embed an appointment booking form.', 'slotkit' ),
+				'title'           => __( 'ArunHub Booking Booking Form', 'arunhub-booking' ),
+				'description'     => __( 'Embed an appointment booking form.', 'arunhub-booking' ),
 				'category'        => 'widgets',
 				'icon'            => 'calendar-alt',
 				'supports'        => array( 'align' => array( 'wide', 'full' ) ),

@@ -2,7 +2,7 @@
 /**
  * Fired during plugin activation.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -2,13 +2,13 @@
 /**
  * Email manager — dispatches all notification emails.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Central coordinator for all SlotKit transactional emails.
+ * Central coordinator for all ArunHub Booking transactional emails.
  */
 class AppointKit_Email_Manager {
 

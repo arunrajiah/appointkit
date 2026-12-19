@@ -2,7 +2,7 @@
 /**
  * Booking form shortcode: [appointkit_form].
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

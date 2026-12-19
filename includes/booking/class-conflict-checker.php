@@ -2,7 +2,7 @@
 /**
  * Conflict checker — last-second double-booking guard.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -2,7 +2,7 @@
 /**
  * Slot generator — thin wrapper around the availability calculator.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

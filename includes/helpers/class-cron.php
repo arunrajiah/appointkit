@@ -2,7 +2,7 @@
 /**
  * WP-Cron job handlers.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

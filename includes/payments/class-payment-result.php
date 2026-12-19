@@ -2,7 +2,7 @@
 /**
  * Payment result value object.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -2,7 +2,7 @@
 /**
  * Staff booking assigned email.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -41,7 +41,7 @@ class AppointKit_Staff_Booking_Assigned {
 
 		$subject = sprintf(
 			/* translators: %s: customer name */
-			__( 'New Booking from %s', 'slotkit' ),
+			__( 'New Booking from %s', 'arunhub-booking' ),
 			$booking->customer_name
 		);
 

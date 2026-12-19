@@ -2,7 +2,7 @@
 /**
  * Customer booking reminder email.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -36,7 +36,7 @@ class AppointKit_Customer_Booking_Reminder {
 
 		$subject = sprintf(
 			/* translators: %s: site name */
-			__( 'Reminder: Your Upcoming Appointment – %s', 'slotkit' ),
+			__( 'Reminder: Your Upcoming Appointment – %s', 'arunhub-booking' ),
 			get_bloginfo( 'name' )
 		);
 

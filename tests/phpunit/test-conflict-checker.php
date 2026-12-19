@@ -2,7 +2,7 @@
 /**
  * Tests for AppointKit_Conflict_Checker.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 class Test_Conflict_Checker extends WP_UnitTestCase {

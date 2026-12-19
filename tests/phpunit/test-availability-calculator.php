@@ -2,7 +2,7 @@
 /**
  * Tests for AppointKit_Availability_Calculator.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 /**

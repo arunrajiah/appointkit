@@ -2,7 +2,7 @@
 /**
  * Availability calculator — core scheduling logic.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

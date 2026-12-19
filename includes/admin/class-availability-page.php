@@ -2,7 +2,7 @@
 /**
  * Availability admin page.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,7 +28,7 @@ class AppointKit_Availability_Page {
 	 */
 	public function render() {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'You do not have permission to access this page.', 'slotkit' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'arunhub-booking' ) );
 		}
 
 		$staff_id = absint( $_GET['staff_id'] ?? 0 );
@@ -43,13 +43,13 @@ class AppointKit_Availability_Page {
 
 		$rules = $staff_id ? $this->repo->get_for_staff( $staff_id ) : array();
 		$days  = array(
-			0 => __( 'Sunday', 'slotkit' ),
-			1 => __( 'Monday', 'slotkit' ),
-			2 => __( 'Tuesday', 'slotkit' ),
-			3 => __( 'Wednesday', 'slotkit' ),
-			4 => __( 'Thursday', 'slotkit' ),
-			5 => __( 'Friday', 'slotkit' ),
-			6 => __( 'Saturday', 'slotkit' ),
+			0 => __( 'Sunday', 'arunhub-booking' ),
+			1 => __( 'Monday', 'arunhub-booking' ),
+			2 => __( 'Tuesday', 'arunhub-booking' ),
+			3 => __( 'Wednesday', 'arunhub-booking' ),
+			4 => __( 'Thursday', 'arunhub-booking' ),
+			5 => __( 'Friday', 'arunhub-booking' ),
+			6 => __( 'Saturday', 'arunhub-booking' ),
 		);
 
 		include APPOINTKIT_PLUGIN_DIR . 'templates/admin/availability.php';
@@ -63,7 +63,7 @@ class AppointKit_Availability_Page {
 			return;
 		}
 		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['appointkit_availability_nonce'] ) ), 'appointkit_save_availability' ) ) {
-			wp_die( esc_html__( 'Security check failed.', 'slotkit' ) );
+			wp_die( esc_html__( 'Security check failed.', 'arunhub-booking' ) );
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce verified immediately above.

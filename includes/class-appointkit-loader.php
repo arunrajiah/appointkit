@@ -2,7 +2,7 @@
 /**
  * Registers all actions and filters for the plugin.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

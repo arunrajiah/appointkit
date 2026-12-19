@@ -1,15 +1,15 @@
 <?php
 /**
- * Documents every action and filter SlotKit exposes for extensibility.
+ * Documents every action and filter ArunHub Booking exposes for extensibility.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Provides a self-documenting registry of all plugin hooks.
- * Pro modules and third-party code should extend SlotKit exclusively through these.
+ * Pro modules and third-party code should extend ArunHub Booking exclusively through these.
  */
 class AppointKit_Hook_Registry {
 
@@ -26,7 +26,7 @@ class AppointKit_Hook_Registry {
 				'type'        => 'action',
 				'hook'        => 'appointkit_loaded',
 				'args'        => 0,
-				'description' => 'Fires after the SlotKit plugin has fully loaded.',
+				'description' => 'Fires after the ArunHub Booking plugin has fully loaded.',
 			),
 			array(
 				'type'        => 'action',

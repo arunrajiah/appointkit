@@ -2,7 +2,7 @@
 /**
  * Booking form renderer.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -64,17 +64,17 @@ class AppointKit_Booking_Form {
 				'stripePublishableKey' => appointkit_get_stripe_pk(),
 				'currency'          => get_option( 'appointkit_currency', 'usd' ),
 				'i18n'              => array(
-					'selectService'  => __( 'Select a service', 'slotkit' ),
-					'selectStaff'    => __( 'Select a staff member', 'slotkit' ),
-					'selectDate'     => __( 'Select a date', 'slotkit' ),
-					'selectTime'     => __( 'Select a time', 'slotkit' ),
-					'fillDetails'    => __( 'Enter your details', 'slotkit' ),
-					'payAndConfirm'  => __( 'Pay & Confirm', 'slotkit' ),
-					'confirm'        => __( 'Confirm Booking', 'slotkit' ),
-					'loading'        => __( 'Loading…', 'slotkit' ),
-					'noSlots'        => __( 'No available times for this date. Please choose another date.', 'slotkit' ),
-					'errorOccurred'  => __( 'An error occurred. Please try again.', 'slotkit' ),
-					'anyStaff'       => __( 'Any available', 'slotkit' ),
+					'selectService'  => __( 'Select a service', 'arunhub-booking' ),
+					'selectStaff'    => __( 'Select a staff member', 'arunhub-booking' ),
+					'selectDate'     => __( 'Select a date', 'arunhub-booking' ),
+					'selectTime'     => __( 'Select a time', 'arunhub-booking' ),
+					'fillDetails'    => __( 'Enter your details', 'arunhub-booking' ),
+					'payAndConfirm'  => __( 'Pay & Confirm', 'arunhub-booking' ),
+					'confirm'        => __( 'Confirm Booking', 'arunhub-booking' ),
+					'loading'        => __( 'Loading…', 'arunhub-booking' ),
+					'noSlots'        => __( 'No available times for this date. Please choose another date.', 'arunhub-booking' ),
+					'errorOccurred'  => __( 'An error occurred. Please try again.', 'arunhub-booking' ),
+					'anyStaff'       => __( 'Any available', 'arunhub-booking' ),
 				),
 			)
 		);

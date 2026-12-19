@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
-<ruleset name="SlotKit">
-    <description>SlotKit coding standards.</description>
+<ruleset name="ArunHub Booking">
+    <description>ArunHub Booking coding standards.</description>
 
     <file>.</file>
     <exclude-pattern>vendor/*</exclude-pattern>
@@ -18,7 +18,7 @@
     <rule ref="WordPress.WP.I18n">
         <properties>
             <property name="text_domain" type="array">
-                <element value="slotkit"/>
+                <element value="arunhub-booking"/>
             </property>
         </properties>
     </rule>

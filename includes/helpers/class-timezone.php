@@ -2,7 +2,7 @@
 /**
  * Timezone conversion utilities.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

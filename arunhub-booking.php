@@ -1,14 +1,14 @@
 <?php
 /**
- * SlotKit – Appointment Booking & Scheduling
+ * ArunHub Booking – Appointment Booking & Scheduling
  *
- * @package           SlotKit
+ * @package           ArunHub Booking
  * @author            Arun Rajiah
  * @copyright         2024 Arun Rajiah
  * @license           GPL-2.0-or-later
  *
  * @wordpress-plugin
- * Plugin Name:       SlotKit
+ * Plugin Name:       ArunHub Booking
  * Plugin URI:        https://github.com/arunrajiah/appointkit
  * Description:       Complete appointment booking and scheduling system for WordPress. Unlimited services, staff, and bookings. Stripe payments, Google Calendar sync, email notifications.
  * Version:           1.0.0
@@ -16,7 +16,7 @@
  * Requires PHP:      7.4
  * Author:            Arun Rajiah
  * Author URI:        https://arunrajiah.com
- * Text Domain:       slotkit
+ * Text Domain:       arunhub-booking
  * Domain Path:       /languages
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html

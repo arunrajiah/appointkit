@@ -2,7 +2,7 @@
 /**
  * Admin controller — registers menus and enqueues admin assets.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -20,7 +20,7 @@ class AppointKit_Admin {
 	}
 
 	/**
-	 * Run any pending create/update/delete for the current SlotKit screen.
+	 * Run any pending create/update/delete for the current ArunHub Booking screen.
 	 *
 	 * This is hooked on admin_init, which fires before the admin header is sent.
 	 * Doing the work here (rather than inside a page's render()) is what lets the
@@ -54,8 +54,8 @@ class AppointKit_Admin {
 	 */
 	public function add_admin_menus() {
 		add_menu_page(
-			__( 'SlotKit', 'slotkit' ),
-			__( 'SlotKit', 'slotkit' ),
+			__( 'ArunHub Booking', 'arunhub-booking' ),
+			__( 'ArunHub Booking', 'arunhub-booking' ),
 			'manage_options',
 			'appointkit',
 			array( new AppointKit_Bookings_Page(), 'render' ),
@@ -65,8 +65,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Bookings', 'slotkit' ),
-			__( 'Bookings', 'slotkit' ),
+			__( 'Bookings', 'arunhub-booking' ),
+			__( 'Bookings', 'arunhub-booking' ),
 			'manage_options',
 			'appointkit',
 			array( new AppointKit_Bookings_Page(), 'render' )
@@ -74,8 +74,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Calendar', 'slotkit' ),
-			__( 'Calendar', 'slotkit' ),
+			__( 'Calendar', 'arunhub-booking' ),
+			__( 'Calendar', 'arunhub-booking' ),
 			'manage_options',
 			'appointkit-calendar',
 			array( new AppointKit_Calendar_View(), 'render' )
@@ -83,8 +83,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Services', 'slotkit' ),
-			__( 'Services', 'slotkit' ),
+			__( 'Services', 'arunhub-booking' ),
+			__( 'Services', 'arunhub-booking' ),
 			'manage_options',
 			'appointkit-services',
 			array( new AppointKit_Services_Page(), 'render' )
@@ -92,8 +92,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Staff', 'slotkit' ),
-			__( 'Staff', 'slotkit' ),
+			__( 'Staff', 'arunhub-booking' ),
+			__( 'Staff', 'arunhub-booking' ),
 			'manage_options',
 			'appointkit-staff',
 			array( new AppointKit_Staff_Page(), 'render' )
@@ -101,8 +101,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Availability', 'slotkit' ),
-			__( 'Availability', 'slotkit' ),
+			__( 'Availability', 'arunhub-booking' ),
+			__( 'Availability', 'arunhub-booking' ),
 			'manage_options',
 			'appointkit-availability',
 			array( new AppointKit_Availability_Page(), 'render' )
@@ -110,8 +110,8 @@ class AppointKit_Admin {
 
 		add_submenu_page(
 			'appointkit',
-			__( 'Settings', 'slotkit' ),
-			__( 'Settings', 'slotkit' ),
+			__( 'Settings', 'arunhub-booking' ),
+			__( 'Settings', 'arunhub-booking' ),
 			'manage_options',
 			'appointkit-settings',
 			array( new AppointKit_Settings_Page(), 'render' )
@@ -119,7 +119,7 @@ class AppointKit_Admin {
 	}
 
 	/**
-	 * Enqueue admin stylesheets on SlotKit pages only.
+	 * Enqueue admin stylesheets on ArunHub Booking pages only.
 	 *
 	 * @param string $hook Current admin page hook.
 	 */
@@ -136,7 +136,7 @@ class AppointKit_Admin {
 	}
 
 	/**
-	 * Enqueue admin scripts on SlotKit pages only.
+	 * Enqueue admin scripts on ArunHub Booking pages only.
 	 *
 	 * @param string $hook Current admin page hook.
 	 */
@@ -158,14 +158,14 @@ class AppointKit_Admin {
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 				'nonce'   => wp_create_nonce( 'appointkit_admin' ),
 				'i18n'    => array(
-					'confirmDelete' => __( 'Are you sure you want to delete this?', 'slotkit' ),
+					'confirmDelete' => __( 'Are you sure you want to delete this?', 'arunhub-booking' ),
 				),
 			)
 		);
 	}
 
 	/**
-	 * Check if the current page is an SlotKit admin page.
+	 * Check if the current page is an ArunHub Booking admin page.
 	 *
 	 * @param string $hook Admin page hook.
 	 * @return bool

@@ -5,7 +5,7 @@
  * Variables available: $booking (AppointKit_Booking), $booking_id (int),
  * $service (AppointKit_Service|null), $staff (AppointKit_Staff|null).
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -24,20 +24,20 @@ $appointkit_cancel_url   = wp_nonce_url(
 		<?php
 		printf(
 			/* translators: %d: booking ID number */
-			esc_html__( 'Booking #%d', 'slotkit' ),
+			esc_html__( 'Booking #%d', 'arunhub-booking' ),
 			absint( $booking->id )
 		);
 		?>
 	</h1>
 	<a href="<?php echo esc_url( admin_url( 'admin.php?page=appointkit' ) ); ?>" class="page-title-action">
-		<?php esc_html_e( 'Back to Bookings', 'slotkit' ); ?>
+		<?php esc_html_e( 'Back to Bookings', 'arunhub-booking' ); ?>
 	</a>
 	<hr class="wp-header-end">
 
 	<table class="form-table appointkit-detail" role="presentation">
 		<tbody>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Status', 'slotkit' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Status', 'arunhub-booking' ); ?></th>
 				<td>
 					<span class="appointkit-status appointkit-status--<?php echo esc_attr( $booking->status ); ?>">
 						<?php echo esc_html( $appointkit_statuses[ $booking->status ] ?? $booking->status ); ?>
@@ -45,7 +45,7 @@ $appointkit_cancel_url   = wp_nonce_url(
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Customer', 'slotkit' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Customer', 'arunhub-booking' ); ?></th>
 				<td>
 					<strong><?php echo esc_html( $booking->customer_name ); ?></strong><br>
 					<a href="mailto:<?php echo esc_attr( $booking->customer_email ); ?>"><?php echo esc_html( $booking->customer_email ); ?></a>
@@ -55,28 +55,28 @@ $appointkit_cancel_url   = wp_nonce_url(
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Service', 'slotkit' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Service', 'arunhub-booking' ); ?></th>
 				<td>
-					<?php echo $service ? esc_html( $service->name ) : esc_html__( 'Service no longer exists', 'slotkit' ); ?>
+					<?php echo $service ? esc_html( $service->name ) : esc_html__( 'Service no longer exists', 'arunhub-booking' ); ?>
 					<?php if ( $service ) : ?>
 						<br><span class="description"><?php echo esc_html( appointkit_format_duration( $service->duration ) ); ?></span>
 					<?php endif; ?>
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Staff', 'slotkit' ); ?></th>
-				<td><?php echo $staff ? esc_html( $staff->name ) : esc_html__( 'Staff member no longer exists', 'slotkit' ); ?></td>
+				<th scope="row"><?php esc_html_e( 'Staff', 'arunhub-booking' ); ?></th>
+				<td><?php echo $staff ? esc_html( $staff->name ) : esc_html__( 'Staff member no longer exists', 'arunhub-booking' ); ?></td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Starts', 'slotkit' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Starts', 'arunhub-booking' ); ?></th>
 				<td><?php echo esc_html( AppointKit_Timezone::format_for_display( $booking->start_utc, $appointkit_datefmt ) ); ?></td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Ends', 'slotkit' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Ends', 'arunhub-booking' ); ?></th>
 				<td><?php echo esc_html( AppointKit_Timezone::format_for_display( $booking->end_utc, $appointkit_datefmt ) ); ?></td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Payment', 'slotkit' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Payment', 'arunhub-booking' ); ?></th>
 				<td>
 					<?php echo esc_html( $appointkit_pay_statuses[ $booking->payment_status ] ?? $booking->payment_status ); ?>
 					<?php if ( (float) $booking->price > 0 ) : ?>
@@ -89,13 +89,13 @@ $appointkit_cancel_url   = wp_nonce_url(
 			</tr>
 			<?php if ( $booking->notes ) : ?>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Customer notes', 'slotkit' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Customer notes', 'arunhub-booking' ); ?></th>
 					<td><?php echo nl2br( esc_html( $booking->notes ) ); ?></td>
 				</tr>
 			<?php endif; ?>
 			<?php if ( ! empty( $appointkit_meta ) ) : ?>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Additional fields', 'slotkit' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Additional fields', 'arunhub-booking' ); ?></th>
 					<td>
 						<?php foreach ( $appointkit_meta as $appointkit_meta_key => $appointkit_meta_value ) : ?>
 							<strong><?php echo esc_html( $appointkit_meta_key ); ?>:</strong>
@@ -105,7 +105,7 @@ $appointkit_cancel_url   = wp_nonce_url(
 				</tr>
 			<?php endif; ?>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Booked on', 'slotkit' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'Booked on', 'arunhub-booking' ); ?></th>
 				<td><?php echo esc_html( AppointKit_Timezone::format_for_display( $booking->created_at, $appointkit_datefmt ) ); ?></td>
 			</tr>
 		</tbody>
@@ -114,7 +114,7 @@ $appointkit_cancel_url   = wp_nonce_url(
 	<?php if ( 'cancelled' !== $booking->status ) : ?>
 		<p class="submit">
 			<a href="<?php echo esc_url( $appointkit_cancel_url ); ?>" class="button button-secondary appointkit-confirm">
-				<?php esc_html_e( 'Cancel this booking', 'slotkit' ); ?>
+				<?php esc_html_e( 'Cancel this booking', 'arunhub-booking' ); ?>
 			</a>
 		</p>
 	<?php endif; ?>

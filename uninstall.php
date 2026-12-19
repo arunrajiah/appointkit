@@ -2,7 +2,7 @@
 /**
  * Fired when the plugin is uninstalled.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 // Only run during an actual uninstall.

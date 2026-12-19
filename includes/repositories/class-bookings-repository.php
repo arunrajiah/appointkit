@@ -2,7 +2,7 @@
 /**
  * Bookings repository.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 defined( 'ABSPATH' ) || exit;

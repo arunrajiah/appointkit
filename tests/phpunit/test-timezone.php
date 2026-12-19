@@ -2,7 +2,7 @@
 /**
  * Tests for AppointKit_Timezone utility.
  *
- * @package SlotKit
+ * @package ArunHub Booking
  */
 
 class Test_Timezone extends WP_UnitTestCase {
